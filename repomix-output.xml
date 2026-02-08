@@ -1,0 +1,3712 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+The content has been processed where security check has been disabled.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Security check has been disabled - content may contain sensitive information
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.gitignore
+client/.gitignore
+client/eslint.config.js
+client/index.html
+client/package.json
+client/postcss.config.js
+client/public/vite.svg
+client/README.md
+client/src/App.jsx
+client/src/assets/react.svg
+client/src/components/AlertBanner.jsx
+client/src/components/AnalyticsViewer.jsx
+client/src/components/ApiExplorer.jsx
+client/src/components/Button.jsx
+client/src/components/Card.jsx
+client/src/components/Layout.jsx
+client/src/components/LogViewer.jsx
+client/src/components/ProtectedRoute.jsx
+client/src/context/AuthContext.jsx
+client/src/index.css
+client/src/main.jsx
+client/src/pages/Dashboard.jsx
+client/src/pages/Login.jsx
+client/src/pages/Register.jsx
+client/src/services/api.js
+client/src/services/logService.js
+client/tailwind.config.js
+client/vite.config.js
+package.json
+server/.env.example
+server/config/db.js
+server/config/pg.js
+server/controllers/alertsController.js
+server/controllers/analyticsController.js
+server/controllers/authController.js
+server/controllers/logController.js
+server/controllers/recyclingController.js
+server/index.js
+server/middleware/auth.js
+server/models/AuditLog.js
+server/models/LogStatsDaily.js
+server/models/RecyclingRecord.js
+server/models/User.js
+server/package.json
+server/README-SETUP.md
+server/repositories/recyclingRepository.js
+server/repositories/userRepository.js
+server/routes/alertsRoutes.js
+server/routes/analyticsRoutes.js
+server/routes/authRoutes.js
+server/routes/logRoutes.js
+server/routes/recyclingRoutes.js
+server/scripts/audit-recycling-trigger.sql
+server/scripts/clear-db.js
+server/scripts/etl_daily_stats.js
+server/scripts/init-db.js
+server/scripts/init-db.sql
+server/scripts/roles.sql
+server/scripts/setup_test_users.sql
+server/scripts/sp-registrar-reciclaje.sql
+server/scripts/test_privileges_reader.sql
+server/scripts/test_privileges_writer.sql
+server/scripts/test_privileges.sql
+server/utils/safeLog.js
+SETUP-DATABASES.txt
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".gitignore">
+node_modules/
+.env
+dist/
+*.log
+.DS_Store
+</file>
+
+<file path="client/.gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+</file>
+
+<file path="client/eslint.config.js">
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import { defineConfig, globalIgnores } from 'eslint/config'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{js,jsx}'],
+    extends: [
+      js.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+    ],
+    languageOptions: {
+      ecmaVersion: 2020,
+      globals: globals.browser,
+      parserOptions: {
+        ecmaVersion: 'latest',
+        ecmaFeatures: { jsx: true },
+        sourceType: 'module',
+      },
+    },
+    rules: {
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+    },
+  },
+])
+</file>
+
+<file path="client/index.html">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sentinel-Recycle | Observabilidad</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="client/package.json">
+{
+  "name": "client",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-hot-toast": "^2.4.1",
+    "react-router-dom": "^6.28.0",
+    "recharts": "^3.7.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "vite": "^7.2.4"
+  }
+}
+</file>
+
+<file path="client/postcss.config.js">
+export default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}
+</file>
+
+<file path="client/public/vite.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="31.88" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 257"><defs><linearGradient id="IconifyId1813088fe1fbc01fb466" x1="-.828%" x2="57.636%" y1="7.652%" y2="78.411%"><stop offset="0%" stop-color="#41D1FF"></stop><stop offset="100%" stop-color="#BD34FE"></stop></linearGradient><linearGradient id="IconifyId1813088fe1fbc01fb467" x1="43.376%" x2="50.316%" y1="2.242%" y2="89.03%"><stop offset="0%" stop-color="#FFEA83"></stop><stop offset="8.333%" stop-color="#FFDD35"></stop><stop offset="100%" stop-color="#FFA800"></stop></linearGradient></defs><path fill="url(#IconifyId1813088fe1fbc01fb466)" d="M255.153 37.938L134.897 252.976c-2.483 4.44-8.862 4.466-11.382.048L.875 37.958c-2.746-4.814 1.371-10.646 6.827-9.67l120.385 21.517a6.537 6.537 0 0 0 2.322-.004l117.867-21.483c5.438-.991 9.574 4.796 6.877 9.62Z"></path><path fill="url(#IconifyId1813088fe1fbc01fb467)" d="M185.432.063L96.44 17.501a3.268 3.268 0 0 0-2.634 3.014l-5.474 92.456a3.268 3.268 0 0 0 3.997 3.378l24.777-5.718c2.318-.535 4.413 1.507 3.936 3.838l-7.361 36.047c-.495 2.426 1.782 4.5 4.151 3.78l15.304-4.649c2.372-.72 4.652 1.36 4.15 3.788l-11.698 56.621c-.732 3.542 3.979 5.473 5.943 2.437l1.313-2.028l72.516-144.72c1.215-2.423-.88-5.186-3.54-4.672l-25.505 4.922c-2.396.462-4.435-1.77-3.759-4.114l16.646-57.705c.677-2.35-1.37-4.583-3.769-4.113Z"></path></svg>
+</file>
+
+<file path="client/README.md">
+# React + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+</file>
+
+<file path="client/src/App.jsx">
+import { Toaster } from 'react-hot-toast';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import Dashboard from './pages/Dashboard';
+import Login from './pages/Login';
+import Register from './pages/Register';
+
+function App() {
+  return (
+    <AuthProvider>
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          style: {
+            background: '#1e293b',
+            color: '#f8fafc',
+            border: '1px solid rgba(5, 150, 105, 0.3)',
+          },
+        }}
+      />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}
+
+export default App;
+</file>
+
+<file path="client/src/assets/react.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="35.93" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 228"><path fill="#00D8FF" d="M210.483 73.824a171.49 171.49 0 0 0-8.24-2.597c.465-1.9.893-3.777 1.273-5.621c6.238-30.281 2.16-54.676-11.769-62.708c-13.355-7.7-35.196.329-57.254 19.526a171.23 171.23 0 0 0-6.375 5.848a155.866 155.866 0 0 0-4.241-3.917C100.759 3.829 77.587-4.822 63.673 3.233C50.33 10.957 46.379 33.89 51.995 62.588a170.974 170.974 0 0 0 1.892 8.48c-3.28.932-6.445 1.924-9.474 2.98C17.309 83.498 0 98.307 0 113.668c0 15.865 18.582 31.778 46.812 41.427a145.52 145.52 0 0 0 6.921 2.165a167.467 167.467 0 0 0-2.01 9.138c-5.354 28.2-1.173 50.591 12.134 58.266c13.744 7.926 36.812-.22 59.273-19.855a145.567 145.567 0 0 0 5.342-4.923a168.064 168.064 0 0 0 6.92 6.314c21.758 18.722 43.246 26.282 56.54 18.586c13.731-7.949 18.194-32.003 12.4-61.268a145.016 145.016 0 0 0-1.535-6.842c1.62-.48 3.21-.974 4.76-1.488c29.348-9.723 48.443-25.443 48.443-41.52c0-15.417-17.868-30.326-45.517-39.844Zm-6.365 70.984c-1.4.463-2.836.91-4.3 1.345c-3.24-10.257-7.612-21.163-12.963-32.432c5.106-11 9.31-21.767 12.459-31.957c2.619.758 5.16 1.557 7.61 2.4c23.69 8.156 38.14 20.213 38.14 29.504c0 9.896-15.606 22.743-40.946 31.14Zm-10.514 20.834c2.562 12.94 2.927 24.64 1.23 33.787c-1.524 8.219-4.59 13.698-8.382 15.893c-8.067 4.67-25.32-1.4-43.927-17.412a156.726 156.726 0 0 1-6.437-5.87c7.214-7.889 14.423-17.06 21.459-27.246c12.376-1.098 24.068-2.894 34.671-5.345a134.17 134.17 0 0 1 1.386 6.193ZM87.276 214.515c-7.882 2.783-14.16 2.863-17.955.675c-8.075-4.657-11.432-22.636-6.853-46.752a156.923 156.923 0 0 1 1.869-8.499c10.486 2.32 22.093 3.988 34.498 4.994c7.084 9.967 14.501 19.128 21.976 27.15a134.668 134.668 0 0 1-4.877 4.492c-9.933 8.682-19.886 14.842-28.658 17.94ZM50.35 144.747c-12.483-4.267-22.792-9.812-29.858-15.863c-6.35-5.437-9.555-10.836-9.555-15.216c0-9.322 13.897-21.212 37.076-29.293c2.813-.98 5.757-1.905 8.812-2.773c3.204 10.42 7.406 21.315 12.477 32.332c-5.137 11.18-9.399 22.249-12.634 32.792a134.718 134.718 0 0 1-6.318-1.979Zm12.378-84.26c-4.811-24.587-1.616-43.134 6.425-47.789c8.564-4.958 27.502 2.111 47.463 19.835a144.318 144.318 0 0 1 3.841 3.545c-7.438 7.987-14.787 17.08-21.808 26.988c-12.04 1.116-23.565 2.908-34.161 5.309a160.342 160.342 0 0 1-1.76-7.887Zm110.427 27.268a347.8 347.8 0 0 0-7.785-12.803c8.168 1.033 15.994 2.404 23.343 4.08c-2.206 7.072-4.956 14.465-8.193 22.045a381.151 381.151 0 0 0-7.365-13.322Zm-45.032-43.861c5.044 5.465 10.096 11.566 15.065 18.186a322.04 322.04 0 0 0-30.257-.006c4.974-6.559 10.069-12.652 15.192-18.18ZM82.802 87.83a323.167 323.167 0 0 0-7.227 13.238c-3.184-7.553-5.909-14.98-8.134-22.152c7.304-1.634 15.093-2.97 23.209-3.984a321.524 321.524 0 0 0-7.848 12.897Zm8.081 65.352c-8.385-.936-16.291-2.203-23.593-3.793c2.26-7.3 5.045-14.885 8.298-22.6a321.187 321.187 0 0 0 7.257 13.246c2.594 4.48 5.28 8.868 8.038 13.147Zm37.542 31.03c-5.184-5.592-10.354-11.779-15.403-18.433c4.902.192 9.899.29 14.978.29c5.218 0 10.376-.117 15.453-.343c-4.985 6.774-10.018 12.97-15.028 18.486Zm52.198-57.817c3.422 7.8 6.306 15.345 8.596 22.52c-7.422 1.694-15.436 3.058-23.88 4.071a382.417 382.417 0 0 0 7.859-13.026a347.403 347.403 0 0 0 7.425-13.565Zm-16.898 8.101a358.557 358.557 0 0 1-12.281 19.815a329.4 329.4 0 0 1-23.444.823c-7.967 0-15.716-.248-23.178-.732a310.202 310.202 0 0 1-12.513-19.846h.001a307.41 307.41 0 0 1-10.923-20.627a310.278 310.278 0 0 1 10.89-20.637l-.001.001a307.318 307.318 0 0 1 12.413-19.761c7.613-.576 15.42-.876 23.31-.876H128c7.926 0 15.743.303 23.354.883a329.357 329.357 0 0 1 12.335 19.695a358.489 358.489 0 0 1 11.036 20.54a329.472 329.472 0 0 1-11 20.722Zm22.56-122.124c8.572 4.944 11.906 24.881 6.52 51.026c-.344 1.668-.73 3.367-1.15 5.09c-10.622-2.452-22.155-4.275-34.23-5.408c-7.034-10.017-14.323-19.124-21.64-27.008a160.789 160.789 0 0 1 5.888-5.4c18.9-16.447 36.564-22.941 44.612-18.3ZM128 90.808c12.625 0 22.86 10.235 22.86 22.86s-10.235 22.86-22.86 22.86s-22.86-10.235-22.86-22.86s10.235-22.86 22.86-22.86Z"></path></svg>
+</file>
+
+<file path="client/src/components/AlertBanner.jsx">
+import { useState, useEffect, useCallback } from 'react';
+import { alertsApi } from '../services/api';
+
+export default function AlertBanner() {
+  const [alerts, setAlerts] = useState([]);
+  const [generatedAt, setGeneratedAt] = useState(null);
+
+  const fetchAlerts = useCallback(async () => {
+    try {
+      const res = await alertsApi.getAlerts();
+      if (res.success && res.data) {
+        setAlerts(res.data.alerts || []);
+        setGeneratedAt(res.data.generatedAt || null);
+      }
+    } catch {
+      setAlerts([]);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchAlerts();
+  }, [fetchAlerts]);
+
+  useEffect(() => {
+    const id = setInterval(fetchAlerts, 10000);
+    return () => clearInterval(id);
+  }, [fetchAlerts]);
+
+  if (alerts.length === 0) return null;
+
+  return (
+    <div className="mb-6 space-y-2">
+      {alerts.map((a) => (
+        <div
+          key={a.id}
+          className={`flex items-center justify-between px-4 py-3 rounded-xl border ${
+            a.severity === 'high'
+              ? 'bg-red-900/30 border-red-500/50 text-red-200'
+              : 'bg-amber-900/30 border-amber-500/50 text-amber-200'
+          }`}
+        >
+          <div>
+            <span className="font-semibold">{a.rule}</span>
+            <span className="ml-2 text-sm opacity-90">{a.message}</span>
+          </div>
+          {generatedAt && (
+            <span className="text-xs opacity-70">
+              {new Date(generatedAt).toLocaleTimeString('es-ES')}
+            </span>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+</file>
+
+<file path="client/src/components/AnalyticsViewer.jsx">
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import toast from 'react-hot-toast';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
+import { analyticsApi } from '../services/api';
+import Card from './Card';
+
+const ETL_STATUS_KEY = 'analytics_etl_last_run';
+
+const LEVEL_COLORS = {
+  INFO: 'text-eco-emerald-400',
+  WARN: 'text-amber-400',
+  ERROR: 'text-red-400',
+};
+
+const getEtlStatus = () => {
+  try {
+    const s = localStorage.getItem(ETL_STATUS_KEY);
+    return s ? JSON.parse(s) : null;
+  } catch {
+    return null;
+  }
+};
+
+const setEtlStatus = (timestamp, count) => {
+  localStorage.setItem(ETL_STATUS_KEY, JSON.stringify({ timestamp, count }));
+};
+
+export default function AnalyticsViewer() {
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(50);
+  const [pagination, setPagination] = useState({ total: 0, pages: 1 });
+  const [etlLoading, setEtlLoading] = useState(false);
+  const [filters, setFilters] = useState({ date: '', level: '', action: '' });
+  const [appliedFilters, setAppliedFilters] = useState({ date: '', level: '', action: '' });
+  const [selectedRecord, setSelectedRecord] = useState(null);
+  const [etlStatus, setEtlStatusState] = useState(() => getEtlStatus());
+
+  const fetchDailyStats = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const params = { page, limit };
+      if (appliedFilters.date) params.date = appliedFilters.date;
+      if (appliedFilters.level) params.level = appliedFilters.level;
+      if (appliedFilters.action) params.action = appliedFilters.action;
+      const res = await analyticsApi.getDaily(params);
+      if (res.success) {
+        setData(res.data || []);
+        setPagination(res.pagination || { total: 0, pages: 1 });
+      } else {
+        setError(res.message || 'Error al cargar datos');
+        setData([]);
+      }
+    } catch (err) {
+      setError(err.message === 'SESSION_EXPIRED' ? null : (err.message || 'Error de conexión'));
+      setData([]);
+      if (err.message !== 'SESSION_EXPIRED') {
+        toast.error(err.message || 'Error al cargar analytics');
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [page, limit, appliedFilters.date, appliedFilters.level, appliedFilters.action]);
+
+  useEffect(() => {
+    fetchDailyStats();
+  }, [fetchDailyStats]);
+
+  const handleExportCsv = () => {
+    if (!data.length) {
+      toast.error('No hay datos para exportar');
+      return;
+    }
+    const escape = (v) => {
+      const s = String(v ?? '');
+      if (s.includes(',') || s.includes('"') || s.includes('\n')) {
+        return `"${s.replace(/"/g, '""')}"`;
+      }
+      return s;
+    };
+    const header = 'date,level,action,count';
+    const rows = data.map((r) => [escape(r.date), escape(r.level), escape(r.action), escape(r.count)].join(','));
+    const csv = [header, ...rows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `analytics-daily-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast.success('CSV descargado');
+  };
+
+  const handleRunEtl = async () => {
+    setEtlLoading(true);
+    try {
+      const res = await analyticsApi.runEtl();
+      if (res.success) {
+        const count = res.data?.count ?? 0;
+        const ts = Date.now();
+        setEtlStatus(ts, count);
+        setEtlStatusState({ timestamp: ts, count });
+        toast.success(`ETL ejecutado: ${count} registros generados`);
+        fetchDailyStats();
+      } else {
+        toast.error(res.message || 'Error al ejecutar ETL');
+      }
+    } catch (err) {
+      if (err.message !== 'SESSION_EXPIRED') {
+        toast.error(err.message || 'Error al ejecutar ETL');
+      }
+    } finally {
+      setEtlLoading(false);
+    }
+  };
+
+  const daySummary = useMemo(() => {
+    const acc = { total: 0, INFO: 0, WARN: 0, ERROR: 0 };
+    data.forEach((r) => {
+      acc.total += r.count ?? 0;
+      if (r.level && acc[r.level] !== undefined) acc[r.level] += r.count ?? 0;
+    });
+    return acc;
+  }, [data]);
+
+  const chartData = useMemo(() => {
+    return [
+      { level: 'INFO', count: daySummary.INFO, fill: '#34d399' },
+      { level: 'WARN', count: daySummary.WARN, fill: '#fbbf24' },
+      { level: 'ERROR', count: daySummary.ERROR, fill: '#f87171' },
+    ].filter((d) => d.count > 0);
+  }, [daySummary]);
+
+  return (
+    <div className="space-y-6">
+      {/* ETL Status Card */}
+      <Card className="py-4">
+        <h3 className="text-sm font-medium text-eco-emerald-400 mb-3">ETL Status</h3>
+        <div className="flex flex-wrap gap-6 items-center">
+          <div>
+            <span className="text-xs text-gray-400 block">Última ejecución</span>
+            <span className="text-white font-mono text-sm">
+              {etlStatus?.timestamp
+                ? new Date(etlStatus.timestamp).toLocaleString('es-ES')
+                : 'Nunca'}
+            </span>
+          </div>
+          <div>
+            <span className="text-xs text-gray-400 block">Registros generados</span>
+            <span className="text-eco-emerald-400 font-semibold">
+              {etlStatus?.count ?? '-'}
+            </span>
+          </div>
+          <button
+            onClick={handleRunEtl}
+            disabled={etlLoading}
+            className="px-4 py-2 rounded-lg bg-eco-emerald-600 hover:bg-eco-emerald-500 text-white text-sm font-medium disabled:opacity-50"
+          >
+            {etlLoading ? 'Ejecutando...' : 'Ejecutar ETL ahora'}
+          </button>
+        </div>
+      </Card>
+
+      {/* Resumen del día */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <Card className="py-4">
+          <div className="text-sm text-gray-400">Total eventos</div>
+          <div className="text-2xl font-bold text-white">{daySummary.total}</div>
+        </Card>
+        <Card className="py-4">
+          <div className="text-sm text-gray-400">INFO</div>
+          <div className="text-2xl font-bold text-eco-emerald-400">{daySummary.INFO}</div>
+        </Card>
+        <Card className="py-4">
+          <div className="text-sm text-gray-400">WARN</div>
+          <div className="text-2xl font-bold text-amber-400">{daySummary.WARN}</div>
+        </Card>
+        <Card className="py-4">
+          <div className="text-sm text-gray-400">ERROR</div>
+          <div className="text-2xl font-bold text-red-400">{daySummary.ERROR}</div>
+        </Card>
+      </div>
+
+      {/* Gráfico por level */}
+      {chartData.length > 0 && (
+        <Card>
+          <h3 className="text-sm font-medium text-eco-emerald-400 mb-4">
+            Eventos por level {appliedFilters.date ? `(${appliedFilters.date})` : '(datos cargados)'}
+          </h3>
+          <div className="h-64">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={chartData} margin={{ top: 8, right: 8, left: 8, bottom: 8 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#1e3a2f" />
+                <XAxis dataKey="level" stroke="#9ca3af" tick={{ fill: '#9ca3af' }} />
+                <YAxis stroke="#9ca3af" tick={{ fill: '#9ca3af' }} />
+                <Tooltip
+                  contentStyle={{
+                    background: '#0f172a',
+                    border: '1px solid rgba(5,150,105,0.3)',
+                    color: '#e5e7eb',
+                  }}
+                  itemStyle={{ color: '#e5e7eb' }}
+                  labelStyle={{ color: '#e5e7eb' }}
+                  cursor={{ stroke: '#334155', strokeWidth: 1 }}
+                />
+                <Bar dataKey="count" radius={[4, 4, 0, 0]} activeBar={{ fillOpacity: 1 }}>
+                {chartData.map((entry, i) => (
+                  <Cell key={i} fill={entry.fill} />
+                ))}
+              </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </Card>
+      )}
+
+      <Card>
+        <h3 className="text-lg font-medium text-eco-emerald-400 mb-4">
+          Estadísticas diarias (ETL log_stats_daily)
+        </h3>
+        <div className="flex flex-wrap gap-4 items-end mb-4">
+          <button
+            onClick={handleExportCsv}
+            disabled={loading || !data.length}
+            className="px-4 py-2 rounded-lg bg-eco-dark-800 border border-eco-emerald-800/30 text-white text-sm font-medium hover:bg-eco-emerald-900/30 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Exportar CSV
+          </button>
+          <div>
+            <label className="block text-xs text-gray-400 mb-1">Fecha (YYYY-MM-DD)</label>
+            <input
+              type="date"
+              value={filters.date}
+              onChange={(e) => setFilters((f) => ({ ...f, date: e.target.value }))}
+              className="px-3 py-2 rounded-lg bg-eco-dark-900 border border-eco-emerald-800/30 text-white text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-gray-400 mb-1">Level</label>
+            <select
+              value={filters.level}
+              onChange={(e) => setFilters((f) => ({ ...f, level: e.target.value }))}
+              className="px-3 py-2 rounded-lg bg-eco-dark-900 border border-eco-emerald-800/30 text-white text-sm"
+            >
+              <option value="">Todos</option>
+              <option value="INFO">INFO</option>
+              <option value="WARN">WARN</option>
+              <option value="ERROR">ERROR</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-xs text-gray-400 mb-1">Acción</label>
+            <input
+              type="text"
+              placeholder="Filtrar por acción"
+              value={filters.action}
+              onChange={(e) => setFilters((f) => ({ ...f, action: e.target.value }))}
+              className="px-3 py-2 rounded-lg bg-eco-dark-900 border border-eco-emerald-800/30 text-white text-sm w-40"
+            />
+          </div>
+          <button
+            onClick={() => {
+              setAppliedFilters(filters);
+              setPage(1);
+            }}
+            className="px-4 py-2 rounded-lg bg-eco-emerald-600 hover:bg-eco-emerald-500 text-white text-sm font-medium"
+          >
+            Buscar
+          </button>
+          <div>
+            <label className="block text-xs text-gray-400 mb-1">Por página</label>
+            <select
+              value={limit}
+              onChange={(e) => {
+                setLimit(Number(e.target.value));
+                setPage(1);
+              }}
+              className="px-3 py-2 rounded-lg bg-eco-dark-900 border border-eco-emerald-800/30 text-white text-sm"
+            >
+              <option value={10}>10</option>
+              <option value={20}>20</option>
+              <option value={50}>50</option>
+              <option value={100}>100</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Tabla */}
+        <div className="overflow-x-auto rounded-xl border border-eco-emerald-800/20 bg-eco-dark-900/50">
+          {loading ? (
+            <div className="p-8 text-center text-gray-400">Cargando...</div>
+          ) : error ? (
+            <div className="p-8 text-center text-red-400">{error}</div>
+          ) : data.length === 0 ? (
+            <div className="p-8 text-center text-gray-400">
+              No hay datos. Ejecuta <code className="text-eco-emerald-400">npm run etl:daily</code> para generar estadísticas.
+            </div>
+          ) : (
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-eco-emerald-800/20 text-left text-gray-400">
+                  <th className="px-4 py-3 font-medium">Date</th>
+                  <th className="px-4 py-3 font-medium">Level</th>
+                  <th className="px-4 py-3 font-medium">Action</th>
+                  <th className="px-4 py-3 font-medium">Count</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.map((row, i) => (
+                  <tr
+                    key={`${row.date}-${row.level}-${row.action}-${i}`}
+                    onClick={() => setSelectedRecord(row)}
+                    className="border-b border-eco-emerald-800/10 hover:bg-eco-emerald-900/10 cursor-pointer"
+                  >
+                    <td className="px-4 py-2 text-gray-300 font-mono text-xs">{row.date}</td>
+                    <td className={`px-4 py-2 font-semibold ${LEVEL_COLORS[row.level] || 'text-gray-400'}`}>
+                      {row.level}
+                    </td>
+                    <td className="px-4 py-2 text-eco-emerald-300">{row.action}</td>
+                    <td className="px-4 py-2 text-gray-300">{row.count}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+
+        {/* Paginación */}
+        <div className="mt-4 flex items-center justify-between">
+          <span className="text-xs text-gray-500">
+            Mostrando {data.length} de {pagination.total} registros
+          </span>
+          <div className="flex gap-2">
+            <button
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              disabled={page <= 1 || loading}
+              className="px-4 py-2 rounded-lg bg-eco-dark-800 border border-eco-emerald-800/30 text-white text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-eco-emerald-900/30"
+            >
+              Anterior
+            </button>
+            <span className="px-4 py-2 text-sm text-gray-400 self-center">
+              Página {page} de {Math.max(1, pagination.pages)}
+            </span>
+            <button
+              onClick={() => setPage((p) => Math.min(pagination.pages, p + 1))}
+              disabled={page >= pagination.pages || loading}
+              className="px-4 py-2 rounded-lg bg-eco-dark-800 border border-eco-emerald-800/30 text-white text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-eco-emerald-900/30"
+            >
+              Siguiente
+            </button>
+          </div>
+        </div>
+      </Card>
+
+      {/* Modal: detalle del registro */}
+      {selectedRecord && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60"
+          onClick={() => setSelectedRecord(null)}
+        >
+          <div
+            className="max-w-md w-full mx-4 rounded-xl bg-eco-dark-800 border border-eco-emerald-800/30 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-4 py-3 border-b border-eco-emerald-800/20">
+              <span className="text-sm font-medium text-eco-emerald-400">Detalle del registro</span>
+              <button
+                onClick={() => setSelectedRecord(null)}
+                className="px-3 py-1 rounded-lg bg-eco-dark-900 hover:bg-eco-emerald-900/30 text-gray-400 hover:text-white text-sm"
+              >
+                Cerrar
+              </button>
+            </div>
+            <div className="p-4 space-y-3 text-sm">
+              <div>
+                <span className="text-gray-500 block mb-0.5">Fecha</span>
+                <span className="text-gray-300 font-mono">{selectedRecord.date}</span>
+              </div>
+              <div>
+                <span className="text-gray-500 block mb-0.5">Level</span>
+                <span className={`font-semibold ${LEVEL_COLORS[selectedRecord.level] || 'text-gray-400'}`}>
+                  {selectedRecord.level}
+                </span>
+              </div>
+              <div>
+                <span className="text-gray-500 block mb-0.5">Acción</span>
+                <span className="text-eco-emerald-300">{selectedRecord.action}</span>
+              </div>
+              <div>
+                <span className="text-gray-500 block mb-0.5">Ocurrencias</span>
+                <span className="text-white font-medium">{selectedRecord.count}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+</file>
+
+<file path="client/src/components/ApiExplorer.jsx">
+import { useState } from 'react';
+import toast from 'react-hot-toast';
+import Card from './Card';
+
+const ENDPOINTS = [
+  { label: 'GET /api/logs?limit=20', url: '/api/logs?limit=20' },
+  { label: 'GET /api/logs/stats', url: '/api/logs/stats' },
+  { label: 'GET /api/alerts', url: '/api/alerts' },
+  { label: 'GET /api/analytics/daily?page=1&limit=50', url: '/api/analytics/daily?page=1&limit=50' },
+];
+
+const getAuthHeaders = () => {
+  const token = localStorage.getItem('token');
+  return {
+    'Content-Type': 'application/json',
+    ...(token && { Authorization: `Bearer ${token}` }),
+  };
+};
+
+export default function ApiExplorer() {
+  const [tokenVisible, setTokenVisible] = useState(false);
+  const [selectedEndpoint, setSelectedEndpoint] = useState(ENDPOINTS[0]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [result, setResult] = useState(null);
+
+  const token = localStorage.getItem('token') || '';
+
+  const handleCopyToken = () => {
+    if (!token) {
+      toast.error('No hay token');
+      return;
+    }
+    navigator.clipboard.writeText(token);
+    toast.success('Token copiado');
+  };
+
+  const handleExecute = async () => {
+    setLoading(true);
+    setError(null);
+    setResult(null);
+    try {
+      const r = await fetch(selectedEndpoint.url, { headers: getAuthHeaders() });
+      const text = await r.text();
+      let jsonStr = text;
+      try {
+        const parsed = text ? JSON.parse(text) : null;
+        jsonStr = JSON.stringify(parsed, null, 2);
+      } catch {
+        // mantener texto plano si no es JSON
+      }
+      setResult({
+        status: r.status,
+        statusText: r.statusText,
+        body: jsonStr,
+      });
+    } catch (err) {
+      setError(err.message || 'Error de conexión');
+      setResult(null);
+      toast.error(err.message || 'Error al ejecutar');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <Card>
+        <h3 className="text-lg font-medium text-eco-emerald-400 mb-4">API Explorer</h3>
+
+        {/* Token */}
+        <div className="mb-6">
+          <label className="block text-xs text-gray-400 mb-2">Token actual</label>
+          <div className="flex flex-wrap gap-2 items-center">
+            <code className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-eco-dark-900 border border-eco-emerald-800/30 text-gray-300 text-xs font-mono truncate">
+              {tokenVisible ? (token || '(vacío)') : '••••••••••••••••'}
+            </code>
+            <button
+              onClick={() => setTokenVisible((v) => !v)}
+              className="px-3 py-2 rounded-lg bg-eco-dark-800 border border-eco-emerald-800/30 text-white text-sm hover:bg-eco-emerald-900/30"
+            >
+              {tokenVisible ? 'Ocultar' : 'Mostrar'}
+            </button>
+            <button
+              onClick={handleCopyToken}
+              className="px-3 py-2 rounded-lg bg-eco-dark-800 border border-eco-emerald-800/30 text-white text-sm hover:bg-eco-emerald-900/30"
+            >
+              Copiar token
+            </button>
+          </div>
+        </div>
+
+        {/* Endpoint selector */}
+        <div className="mb-4">
+          <label className="block text-xs text-gray-400 mb-2">Endpoint</label>
+          <select
+            value={selectedEndpoint.url}
+            onChange={(e) => {
+              const ep = ENDPOINTS.find((x) => x.url === e.target.value);
+              if (ep) setSelectedEndpoint(ep);
+            }}
+            className="w-full px-3 py-2 rounded-lg bg-eco-dark-900 border border-eco-emerald-800/30 text-white text-sm"
+          >
+            {ENDPOINTS.map((ep) => (
+              <option key={ep.url} value={ep.url}>
+                {ep.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <button
+          onClick={handleExecute}
+          disabled={loading}
+          className="px-4 py-2 rounded-lg bg-eco-emerald-600 hover:bg-eco-emerald-500 text-white text-sm font-medium disabled:opacity-50"
+        >
+          {loading ? 'Ejecutando...' : 'Ejecutar'}
+        </button>
+      </Card>
+
+      {/* Resultado */}
+      {(result || error) && (
+        <Card>
+          <h4 className="text-sm font-medium text-eco-emerald-400 mb-3">Respuesta</h4>
+          {error ? (
+            <p className="text-red-400 text-sm">{error}</p>
+          ) : (
+            <>
+              <div className="mb-2 text-sm text-gray-400">
+                Status: <span className="text-white font-mono">{result.status} {result.statusText}</span>
+              </div>
+              <pre className="p-4 rounded-xl bg-eco-dark-900 border border-eco-emerald-800/20 text-xs text-gray-300 font-mono overflow-auto max-h-96">
+                <code>{result.body}</code>
+              </pre>
+            </>
+          )}
+        </Card>
+      )}
+    </div>
+  );
+}
+</file>
+
+<file path="client/src/components/Button.jsx">
+export default function Button({
+  children,
+  onClick,
+  variant = 'primary',
+  disabled = false,
+  className = '',
+  type = 'button',
+}) {
+  const variants = {
+    primary:
+      'bg-gradient-to-r from-eco-emerald-500 to-eco-emerald-600 hover:from-eco-emerald-600 hover:to-eco-emerald-700 text-white shadow-eco hover:shadow-eco-lg',
+    secondary:
+      'bg-eco-dark-800 border border-eco-emerald-600/40 hover:border-eco-emerald-500/60 text-eco-emerald-400',
+    danger: 'bg-red-600/20 border border-red-500/40 hover:bg-red-600/30 text-red-400',
+  };
+
+  return (
+    <button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      className={`
+        px-6 py-3 rounded-xl font-medium transition-all duration-200
+        disabled:opacity-50 disabled:cursor-not-allowed
+        ${variants[variant]} ${className}
+      `}
+    >
+      {children}
+    </button>
+  );
+}
+</file>
+
+<file path="client/src/components/Card.jsx">
+export default function Card({ children, className = '' }) {
+  return (
+    <div
+      className={`
+        bg-eco-dark-800/60 backdrop-blur-sm rounded-2xl border border-eco-emerald-800/20
+        shadow-eco-lg p-6
+        ${className}
+      `}
+    >
+      {children}
+    </div>
+  );
+}
+</file>
+
+<file path="client/src/components/Layout.jsx">
+import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import Button from './Button';
+
+export default function Layout({ children }) {
+  const { user, isAuth, logout } = useAuth();
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-eco-dark-950 via-eco-dark-900 to-eco-emerald-900/10">
+      <header className="border-b border-eco-emerald-800/20 bg-eco-dark-900/80 backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-2">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-eco-emerald-500 to-eco-emerald-700 flex items-center justify-center shadow-eco">
+              <span className="text-xl">♻</span>
+            </div>
+            <h1 className="text-xl font-semibold text-white tracking-tight">
+              Sentinel<span className="text-eco-emerald-400">-Recycle</span>
+            </h1>
+          </Link>
+          <div className="flex items-center gap-4">
+            {isAuth ? (
+              <>
+                <span className="text-sm text-gray-400">
+                  Hola, <span className="text-eco-emerald-400">{user?.name}</span>
+                </span>
+                <Button variant="secondary" onClick={logout} className="py-2 px-4 text-sm">
+                  Cerrar sesión
+                </Button>
+              </>
+            ) : (
+              <>
+                <Link to="/login">
+                  <Button variant="secondary" className="py-2 px-4 text-sm">
+                    Entrar
+                  </Button>
+                </Link>
+                <Link to="/register">
+                  <Button className="py-2 px-4 text-sm">Registrarse</Button>
+                </Link>
+              </>
+            )}
+          </div>
+        </div>
+      </header>
+      <main className="max-w-6xl mx-auto px-6 py-10">{children}</main>
+    </div>
+  );
+}
+</file>
+
+<file path="client/src/components/LogViewer.jsx">
+import { useState, useEffect, useCallback } from 'react';
+import { logsApi } from '../services/api';
+import Card from './Card';
+import Button from './Button';
+
+const LEVEL_COLORS = {
+  INFO: 'text-eco-emerald-400',
+  WARN: 'text-amber-400',
+  ERROR: 'text-red-400',
+};
+
+export default function LogViewer({ onSimularError }) {
+  const [logs, setLogs] = useState([]);
+  const [stats, setStats] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [filters, setFilters] = useState({
+    level: '',
+    action: '',
+    startDate: '',
+    endDate: '',
+    limit: 50,
+  });
+  const [total, setTotal] = useState(0);
+  const [autoRefresh, setAutoRefresh] = useState(false);
+  const [selectedLog, setSelectedLog] = useState(null);
+
+  const fetchLogs = useCallback(async () => {
+    const params = { limit: filters.limit, skip: 0 };
+    if (filters.level) params.level = filters.level;
+    if (filters.action) params.action = filters.action;
+    if (filters.startDate) params.startDate = filters.startDate;
+    if (filters.endDate) params.endDate = filters.endDate;
+    const res = await logsApi.getLogs(params);
+    if (res.success) {
+      setLogs(res.data);
+      setTotal(res.pagination?.total ?? res.data.length);
+    }
+  }, [filters]);
+
+  const fetchStats = useCallback(async () => {
+    const params = {};
+    if (filters.startDate) params.startDate = filters.startDate;
+    if (filters.endDate) params.endDate = filters.endDate;
+    const res = await logsApi.getStats(params);
+    if (res.success) setStats(res.data);
+  }, [filters.startDate, filters.endDate]);
+
+  useEffect(() => {
+    setLoading(true);
+    Promise.all([fetchLogs(), fetchStats()]).finally(() => setLoading(false));
+  }, [fetchLogs, fetchStats]);
+
+  useEffect(() => {
+    if (!autoRefresh) return;
+    const id = setInterval(fetchLogs, 5000);
+    return () => clearInterval(id);
+  }, [autoRefresh, fetchLogs]);
+
+  const formatDate = (d) => {
+    if (!d) return '-';
+    const date = new Date(d);
+    return date.toLocaleString('es-ES', {
+      dateStyle: 'short',
+      timeStyle: 'medium',
+    });
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Stats cards - estilo Grafana */}
+      {stats && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Card className="py-4">
+            <div className="text-sm text-gray-400">Total logs</div>
+            <div className="text-2xl font-bold text-white">{stats.total}</div>
+          </Card>
+          <Card className="py-4">
+            <div className="text-sm text-gray-400">INFO</div>
+            <div className="text-2xl font-bold text-eco-emerald-400">{stats.byLevel?.INFO ?? 0}</div>
+          </Card>
+          <Card className="py-4">
+            <div className="text-sm text-gray-400">WARN</div>
+            <div className="text-2xl font-bold text-amber-400">{stats.byLevel?.WARN ?? 0}</div>
+          </Card>
+          <Card className="py-4">
+            <div className="text-sm text-gray-400">ERROR</div>
+            <div className="text-2xl font-bold text-red-400">{stats.byLevel?.ERROR ?? 0}</div>
+          </Card>
+        </div>
+      )}
+
+      {/* Filtros */}
+      <Card>
+        <h3 className="text-lg font-medium text-eco-emerald-400 mb-4">Explorador de Logs</h3>
+        <div className="flex flex-wrap gap-4 items-end mb-4">
+          <div>
+            <label className="block text-xs text-gray-400 mb-1">Level</label>
+            <select
+              value={filters.level}
+              onChange={(e) => setFilters((f) => ({ ...f, level: e.target.value }))}
+              className="px-3 py-2 rounded-lg bg-eco-dark-900 border border-eco-emerald-800/30 text-white text-sm"
+            >
+              <option value="">Todos</option>
+              <option value="INFO">INFO</option>
+              <option value="WARN">WARN</option>
+              <option value="ERROR">ERROR</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-xs text-gray-400 mb-1">Acción</label>
+            <input
+              type="text"
+              placeholder="Filtrar por acción"
+              value={filters.action}
+              onChange={(e) => setFilters((f) => ({ ...f, action: e.target.value }))}
+              className="px-3 py-2 rounded-lg bg-eco-dark-900 border border-eco-emerald-800/30 text-white text-sm w-40"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-gray-400 mb-1">Desde</label>
+            <input
+              type="datetime-local"
+              value={filters.startDate}
+              onChange={(e) => setFilters((f) => ({ ...f, startDate: e.target.value }))}
+              className="px-3 py-2 rounded-lg bg-eco-dark-900 border border-eco-emerald-800/30 text-white text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-gray-400 mb-1">Hasta</label>
+            <input
+              type="datetime-local"
+              value={filters.endDate}
+              onChange={(e) => setFilters((f) => ({ ...f, endDate: e.target.value }))}
+              className="px-3 py-2 rounded-lg bg-eco-dark-900 border border-eco-emerald-800/30 text-white text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-gray-400 mb-1">Límite</label>
+            <select
+              value={filters.limit}
+              onChange={(e) => setFilters((f) => ({ ...f, limit: Number(e.target.value) }))}
+              className="px-3 py-2 rounded-lg bg-eco-dark-900 border border-eco-emerald-800/30 text-white text-sm"
+            >
+              <option value={25}>25</option>
+              <option value={50}>50</option>
+              <option value={100}>100</option>
+              <option value={200}>200</option>
+            </select>
+          </div>
+          <button
+            onClick={() => {
+              setLoading(true);
+              fetchLogs().then(fetchStats).finally(() => setLoading(false));
+            }}
+            className="px-4 py-2 rounded-lg bg-eco-emerald-600 hover:bg-eco-emerald-500 text-white text-sm font-medium"
+          >
+            Buscar
+          </button>
+          {onSimularError && (
+            <Button variant="secondary" onClick={onSimularError}>
+              Simular Error (Pruebas)
+            </Button>
+          )}
+          <label className="flex items-center gap-2 text-sm text-gray-400 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={autoRefresh}
+              onChange={(e) => setAutoRefresh(e.target.checked)}
+            />
+            Auto-refresh 5s
+          </label>
+        </div>
+
+        {/* Tabla de logs */}
+        <div className="overflow-x-auto rounded-xl border border-eco-emerald-800/20 bg-eco-dark-900/50">
+          {loading ? (
+            <div className="p-8 text-center text-gray-400">Cargando logs...</div>
+          ) : logs.length === 0 ? (
+            <div className="p-8 text-center text-gray-400">No hay logs</div>
+          ) : (
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-eco-emerald-800/20 text-left text-gray-400">
+                  <th className="px-4 py-3 font-medium">Timestamp</th>
+                  <th className="px-4 py-3 font-medium">Level</th>
+                  <th className="px-4 py-3 font-medium">Action</th>
+                  <th className="px-4 py-3 font-medium">User ID</th>
+                  <th className="px-4 py-3 font-medium">Metadata</th>
+                </tr>
+              </thead>
+              <tbody>
+                {logs.map((log) => (
+                  <tr
+                    key={log._id}
+                    onClick={() => setSelectedLog(log)}
+                    className="border-b border-eco-emerald-800/10 hover:bg-eco-emerald-900/10 cursor-pointer"
+                  >
+                    <td className="px-4 py-2 text-gray-300 font-mono text-xs">
+                      {formatDate(log.timestamp)}
+                    </td>
+                    <td className={`px-4 py-2 font-semibold ${LEVEL_COLORS[log.level] || 'text-gray-400'}`}>
+                      {log.level}
+                    </td>
+                    <td className="px-4 py-2 text-eco-emerald-300">{log.action}</td>
+                    <td className="px-4 py-2 text-gray-300">{log.user_id}</td>
+                    <td className="px-4 py-2 max-w-xs truncate text-gray-400" title={JSON.stringify(log.metadata)}>
+                      {Object.keys(log.metadata || {}).length > 0
+                        ? JSON.stringify(log.metadata)
+                        : '-'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+        <div className="mt-2 text-xs text-gray-500">
+          Mostrando {logs.length} de {total} logs
+        </div>
+      </Card>
+
+      {/* Modal: JSON del log completo */}
+      {selectedLog && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60"
+          onClick={() => setSelectedLog(null)}
+        >
+          <div
+            className="max-w-2xl w-full mx-4 max-h-[80vh] rounded-xl bg-eco-dark-800 border border-eco-emerald-800/30 shadow-xl flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-4 py-3 border-b border-eco-emerald-800/20">
+              <span className="text-sm font-medium text-eco-emerald-400">Log completo</span>
+              <button
+                onClick={() => setSelectedLog(null)}
+                className="px-3 py-1 rounded-lg bg-eco-dark-900 hover:bg-eco-emerald-900/30 text-gray-400 hover:text-white text-sm"
+              >
+                Cerrar
+              </button>
+            </div>
+            <pre className="p-4 overflow-auto text-xs text-gray-300 font-mono flex-1">
+              {JSON.stringify(selectedLog, null, 2)}
+            </pre>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+</file>
+
+<file path="client/src/components/ProtectedRoute.jsx">
+import { Navigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+
+export default function ProtectedRoute({ children }) {
+  const { isAuth, loading } = useAuth();
+  const location = useLocation();
+
+  if (loading) {
+    return (
+      <div className="min-h-[50vh] flex items-center justify-center">
+        <div className="animate-pulse text-eco-emerald-400">Cargando...</div>
+      </div>
+    );
+  }
+
+  if (!isAuth) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  return children;
+}
+</file>
+
+<file path="client/src/context/AuthContext.jsx">
+import { createContext, useContext, useState, useEffect } from 'react';
+
+const AuthContext = createContext(null);
+
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [token, setToken] = useState(() => localStorage.getItem('token'));
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!token) {
+      setUser(null);
+      setLoading(false);
+      return;
+    }
+    fetch('/api/auth/me', {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.success) setUser(data.data.user);
+        else setToken(null);
+      })
+      .catch(() => setToken(null))
+      .finally(() => setLoading(false));
+  }, [token]);
+
+  const login = (userData, newToken) => {
+    setUser(userData);
+    setToken(newToken);
+    localStorage.setItem('token', newToken);
+  };
+
+  const logout = () => {
+    setUser(null);
+    setToken(null);
+    localStorage.removeItem('token');
+  };
+
+  const register = (userData, newToken) => {
+    login(userData, newToken);
+  };
+
+  return (
+    <AuthContext.Provider value={{ user, token, loading, login, logout, register, isAuth: !!user }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAuth() {
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error('useAuth must be used within AuthProvider');
+  return ctx;
+}
+</file>
+
+<file path="client/src/index.css">
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-eco-dark-950 text-gray-100 font-sans antialiased;
+  }
+}
+
+/* Recharts: evitar fondo blanco en tooltip/cursor al hacer hover */
+.recharts-tooltip-wrapper,
+.recharts-default-tooltip {
+  background-color: #0f172a !important;
+  color: #e5e7eb !important;
+  border: 1px solid rgba(5, 150, 105, 0.3) !important;
+}
+.recharts-tooltip-cursor {
+  stroke: #334155 !important;
+}
+</file>
+
+<file path="client/src/main.jsx">
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+</file>
+
+<file path="client/src/pages/Dashboard.jsx">
+import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
+import Card from '../components/Card';
+import Button from '../components/Button';
+import Layout from '../components/Layout';
+import LogViewer from '../components/LogViewer';
+import AnalyticsViewer from '../components/AnalyticsViewer';
+import ApiExplorer from '../components/ApiExplorer';
+import AlertBanner from '../components/AlertBanner';
+import ProtectedRoute from '../components/ProtectedRoute';
+import { useAuth } from '../context/AuthContext';
+import { recyclingApi } from '../services/api';
+import { sendLog } from '../services/logService';
+
+const MATERIALES = ['Plástico', 'Papel', 'Vidrio', 'Metal', 'Orgánico'];
+
+function DashboardContent() {
+  const [material, setMaterial] = useState('');
+  const [peso, setPeso] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [records, setRecords] = useState([]);
+  const [totalPuntos, setTotalPuntos] = useState(0);
+  const { user } = useAuth();
+  const [activeTab, setActiveTab] = useState('reciclar');
+
+  const loadRecords = () => {
+    recyclingApi.getMyRecords().then((res) => {
+      if (res.success) {
+        setRecords(res.data.records);
+        setTotalPuntos(res.data.totalPuntos);
+      }
+    });
+  };
+
+  useEffect(() => {
+    loadRecords();
+  }, []);
+
+  const handleRegistrarReciclaje = async (e) => {
+    e.preventDefault();
+    if (!material || !peso || peso <= 0) {
+      toast.error('Completa todos los campos correctamente');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await recyclingApi.register(material, parseFloat(peso));
+      if (res.success) {
+        toast.success(`¡Reciclaje registrado! +${res.data.puntos} puntos`);
+        setMaterial('');
+        setPeso('');
+        loadRecords();
+      } else {
+        toast.error(res.message || 'Error al registrar');
+      }
+    } catch {
+      toast.error('Error de conexión');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSimularError = async () => {
+    try {
+      await sendLog({
+        level: 'ERROR',
+        action: 'simulacion_error_sistema',
+        user_id: user?.id || 'anonymous',
+        metadata: {
+          tipo: 'SYSTEM_FAILURE',
+          descripcion: 'Error simulado para pruebas de observabilidad',
+          componente: 'frontend-chaos-button',
+        },
+      });
+      toast.error('Error simulado. Revisa el visor de logs.');
+    } catch {
+      toast.error('No se pudo enviar el log');
+    }
+  };
+
+  return (
+    <Layout>
+      <div className="space-y-8">
+        <AlertBanner />
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-2xl font-semibold text-white mb-1">Dashboard</h2>
+            <p className="text-gray-400">Registra reciclajes y revisa la trazabilidad</p>
+          </div>
+          <div className="flex gap-2">
+            <button
+              onClick={() => setActiveTab('reciclar')}
+              className={`px-4 py-2 rounded-xl font-medium transition ${
+                activeTab === 'reciclar'
+                  ? 'bg-eco-emerald-600 text-white'
+                  : 'bg-eco-dark-800 text-gray-400 hover:text-white'
+              }`}
+            >
+              Reciclar
+            </button>
+            <button
+              onClick={() => setActiveTab('logs')}
+              className={`px-4 py-2 rounded-xl font-medium transition ${
+                activeTab === 'logs'
+                  ? 'bg-eco-emerald-600 text-white'
+                  : 'bg-eco-dark-800 text-gray-400 hover:text-white'
+              }`}
+            >
+              Logs (Grafana)
+            </button>
+            <button
+              onClick={() => setActiveTab('analytics')}
+              className={`px-4 py-2 rounded-xl font-medium transition ${
+                activeTab === 'analytics'
+                  ? 'bg-eco-emerald-600 text-white'
+                  : 'bg-eco-dark-800 text-gray-400 hover:text-white'
+              }`}
+            >
+              Analytics
+            </button>
+            <button
+              onClick={() => setActiveTab('api-explorer')}
+              className={`px-4 py-2 rounded-xl font-medium transition ${
+                activeTab === 'api-explorer'
+                  ? 'bg-eco-emerald-600 text-white'
+                  : 'bg-eco-dark-800 text-gray-400 hover:text-white'
+              }`}
+            >
+              API Explorer
+            </button>
+          </div>
+        </div>
+
+        {activeTab === 'reciclar' && (
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <Card className="py-4">
+                <div className="text-sm text-gray-400">Total puntos</div>
+                <div className="text-3xl font-bold text-eco-emerald-400">{totalPuntos}</div>
+              </Card>
+              <Card className="py-4">
+                <div className="text-sm text-gray-400">Registros</div>
+                <div className="text-3xl font-bold text-white">{records.length}</div>
+              </Card>
+              <Card className="py-4">
+                <div className="text-sm text-gray-400">Usuario</div>
+                <div className="text-lg font-medium text-white truncate">{user?.email}</div>
+              </Card>
+            </div>
+
+            <Card>
+              <h3 className="text-lg font-medium text-eco-emerald-400 mb-4">Registrar Reciclaje</h3>
+              <form onSubmit={handleRegistrarReciclaje} className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-300 mb-2">Material</label>
+                    <select
+                      value={material}
+                      onChange={(e) => setMaterial(e.target.value)}
+                      className="w-full px-4 py-3 rounded-xl bg-eco-dark-900 border border-eco-emerald-800/30 text-white focus:border-eco-emerald-500 focus:ring-1 focus:ring-eco-emerald-500 outline-none"
+                    >
+                      <option value="">Selecciona un material</option>
+                      {MATERIALES.map((m) => (
+                        <option key={m} value={m}>{m}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-300 mb-2">Peso (kg)</label>
+                    <input
+                      type="number"
+                      step="0.1"
+                      min="0.1"
+                      value={peso}
+                      onChange={(e) => setPeso(e.target.value)}
+                      placeholder="Ej: 2.5"
+                      className="w-full px-4 py-3 rounded-xl bg-eco-dark-900 border border-eco-emerald-800/30 text-white placeholder-gray-500 focus:border-eco-emerald-500 focus:ring-1 focus:ring-eco-emerald-500 outline-none"
+                    />
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <Button type="submit" disabled={loading}>
+                    {loading ? 'Registrando...' : 'Registrar Reciclaje'}
+                  </Button>
+                </div>
+              </form>
+            </Card>
+
+            {records.length > 0 && (
+              <Card>
+                <h3 className="text-lg font-medium text-eco-emerald-400 mb-4">Mis registros</h3>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="text-left text-gray-400 border-b border-eco-emerald-800/20">
+                        <th className="px-4 py-2">Fecha</th>
+                        <th className="px-4 py-2">Material</th>
+                        <th className="px-4 py-2">Peso (kg)</th>
+                        <th className="px-4 py-2">Puntos</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {records.map((r) => (
+                        <tr key={r._id} className="border-b border-eco-emerald-800/10">
+                          <td className="px-4 py-2 text-gray-300">
+                            {new Date(r.createdAt).toLocaleString('es-ES')}
+                          </td>
+                          <td className="px-4 py-2 text-eco-emerald-300">{r.material}</td>
+                          <td className="px-4 py-2 text-gray-300">{r.peso_kg}</td>
+                          <td className="px-4 py-2 text-eco-emerald-400 font-medium">+{r.puntos}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </Card>
+            )}
+          </>
+        )}
+
+        {activeTab === 'logs' && <LogViewer onSimularError={handleSimularError} />}
+        {activeTab === 'analytics' && <AnalyticsViewer />}
+        {activeTab === 'api-explorer' && <ApiExplorer />}
+      </div>
+    </Layout>
+  );
+}
+
+export default function Dashboard() {
+  return (
+    <ProtectedRoute>
+      <DashboardContent />
+    </ProtectedRoute>
+  );
+}
+</file>
+
+<file path="client/src/pages/Login.jsx">
+import { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
+import { useAuth } from '../context/AuthContext';
+import { authApi } from '../services/api';
+import Button from '../components/Button';
+import Card from '../components/Card';
+import Layout from '../components/Layout';
+
+export default function Login() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const { login, isAuth } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (isAuth) navigate('/', { replace: true });
+  }, [isAuth, navigate]);
+
+  useEffect(() => {
+    if (localStorage.getItem('sessionExpired') === '1') {
+      localStorage.removeItem('sessionExpired');
+      toast.error('Tu sesión expiró, inicia sesión de nuevo');
+    }
+  }, []);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      const res = await authApi.login(email, password);
+      if (res.success) {
+        login(res.data.user, res.data.token);
+        toast.success('Bienvenido');
+        navigate('/');
+      } else {
+        toast.error(res.message || 'Error al iniciar sesión');
+      }
+    } catch (err) {
+      toast.error(err.message?.includes('fetch') ? 'Servidor no disponible. ¿Está corriendo el backend?' : 'Error de conexión');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <Layout>
+      <div className="max-w-md mx-auto">
+        <Card>
+          <h2 className="text-xl font-semibold text-white mb-1">Iniciar sesión</h2>
+          <p className="text-gray-400 text-sm mb-6">Accede a tu cuenta Sentinel-Recycle</p>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Email</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="w-full px-4 py-3 rounded-xl bg-eco-dark-900 border border-eco-emerald-800/30 text-white focus:border-eco-emerald-500 focus:ring-1 focus:ring-eco-emerald-500 outline-none"
+                placeholder="tu@email.com"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Contraseña</label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                className="w-full px-4 py-3 rounded-xl bg-eco-dark-900 border border-eco-emerald-800/30 text-white focus:border-eco-emerald-500 focus:ring-1 focus:ring-eco-emerald-500 outline-none"
+                placeholder="••••••••"
+              />
+            </div>
+            <Button type="submit" disabled={loading}>
+              {loading ? 'Entrando...' : 'Entrar'}
+            </Button>
+          </form>
+          <p className="mt-4 text-sm text-gray-400">
+            ¿No tienes cuenta?{' '}
+            <Link to="/register" className="text-eco-emerald-400 hover:underline">
+              Registrarse
+            </Link>
+          </p>
+        </Card>
+      </div>
+    </Layout>
+  );
+}
+</file>
+
+<file path="client/src/pages/Register.jsx">
+import { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
+import { useAuth } from '../context/AuthContext';
+import { authApi } from '../services/api';
+import Button from '../components/Button';
+import Card from '../components/Card';
+import Layout from '../components/Layout';
+
+export default function Register() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [name, setName] = useState('');
+  const [loading, setLoading] = useState(false);
+  const { register, isAuth } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (isAuth) navigate('/', { replace: true });
+  }, [isAuth, navigate]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (password.length < 6) {
+      toast.error('La contraseña debe tener al menos 6 caracteres');
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await authApi.register(email, password, name);
+      if (res.success) {
+        register(res.data.user, res.data.token);
+        toast.success('Cuenta creada');
+        navigate('/');
+      } else {
+        toast.error(res.message || 'Error al registrarse');
+      }
+    } catch (err) {
+      toast.error(err.message?.includes('fetch') ? 'Servidor no disponible. ¿Está corriendo el backend?' : 'Error de conexión');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <Layout>
+      <div className="max-w-md mx-auto">
+        <Card>
+          <h2 className="text-xl font-semibold text-white mb-1">Crear cuenta</h2>
+          <p className="text-gray-400 text-sm mb-6">Únete a Sentinel-Recycle</p>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Nombre</label>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+                className="w-full px-4 py-3 rounded-xl bg-eco-dark-900 border border-eco-emerald-800/30 text-white focus:border-eco-emerald-500 focus:ring-1 focus:ring-eco-emerald-500 outline-none"
+                placeholder="Tu nombre"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Email</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="w-full px-4 py-3 rounded-xl bg-eco-dark-900 border border-eco-emerald-800/30 text-white focus:border-eco-emerald-500 focus:ring-1 focus:ring-eco-emerald-500 outline-none"
+                placeholder="tu@email.com"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Contraseña (mín. 6)</label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                minLength={6}
+                className="w-full px-4 py-3 rounded-xl bg-eco-dark-900 border border-eco-emerald-800/30 text-white focus:border-eco-emerald-500 focus:ring-1 focus:ring-eco-emerald-500 outline-none"
+                placeholder="••••••••"
+              />
+            </div>
+            <Button type="submit" disabled={loading}>
+              {loading ? 'Registrando...' : 'Registrarse'}
+            </Button>
+          </form>
+          <p className="mt-4 text-sm text-gray-400">
+            ¿Ya tienes cuenta?{' '}
+            <Link to="/login" className="text-eco-emerald-400 hover:underline">
+              Iniciar sesión
+            </Link>
+          </p>
+        </Card>
+      </div>
+    </Layout>
+  );
+}
+</file>
+
+<file path="client/src/services/api.js">
+const API = '/api';
+
+const getAuthHeaders = () => {
+  const token = localStorage.getItem('token');
+  return {
+    'Content-Type': 'application/json',
+    ...(token && { Authorization: `Bearer ${token}` }),
+  };
+};
+
+const handleResponse = async (r) => {
+  if (r.status === 401) {
+    localStorage.removeItem('token');
+    if (localStorage.getItem('user')) localStorage.removeItem('user');
+    localStorage.setItem('sessionExpired', '1');
+    window.location.href = '/login';
+    throw new Error('SESSION_EXPIRED');
+  }
+  const text = await r.text();
+  try {
+    return text ? JSON.parse(text) : {};
+  } catch {
+    throw new Error(r.ok ? 'Respuesta inválida' : `Error ${r.status}`);
+  }
+};
+
+const fetchWithRetry = async (url, options, retries = 2) => {
+  for (let i = 0; i <= retries; i++) {
+    try {
+      const r = await fetch(url, options);
+      return r;
+    } catch (err) {
+      if (i === retries) throw err;
+      await new Promise((r) => setTimeout(r, 500));
+    }
+  }
+};
+
+export const authApi = {
+  login: async (email, password) => {
+    const r = await fetchWithRetry(`${API}/auth/login`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({ email, password }),
+    });
+    return handleResponse(r);
+  },
+  register: async (email, password, name) => {
+    const r = await fetchWithRetry(`${API}/auth/register`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({ email, password, name }),
+    });
+    return handleResponse(r);
+  },
+};
+
+export const recyclingApi = {
+  register: async (material, peso_kg) => {
+    const r = await fetchWithRetry(`${API}/recycling`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({ material, peso_kg }),
+    });
+    return handleResponse(r);
+  },
+  getMyRecords: async () => {
+    const r = await fetchWithRetry(`${API}/recycling`, { headers: getAuthHeaders() });
+    return handleResponse(r);
+  },
+};
+
+export const alertsApi = {
+  getAlerts: async () => {
+    const r = await fetchWithRetry(`${API}/alerts`, { headers: getAuthHeaders() });
+    return handleResponse(r);
+  },
+};
+
+export const analyticsApi = {
+  getDaily: async (params = {}) => {
+    const q = new URLSearchParams(params).toString();
+    const r = await fetchWithRetry(`${API}/analytics/daily?${q}`, { headers: getAuthHeaders() });
+    return handleResponse(r);
+  },
+  runEtl: async () => {
+    const r = await fetchWithRetry(`${API}/etl/daily`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+    });
+    return handleResponse(r);
+  },
+};
+
+export const logsApi = {
+  getLogs: async (params = {}) => {
+    const q = new URLSearchParams(params).toString();
+    const r = await fetchWithRetry(`${API}/logs?${q}`, { headers: getAuthHeaders() });
+    return handleResponse(r);
+  },
+  getStats: async (params = {}) => {
+    const q = new URLSearchParams(params).toString();
+    const r = await fetchWithRetry(`${API}/logs/stats?${q}`, { headers: getAuthHeaders() });
+    return handleResponse(r);
+  },
+};
+</file>
+
+<file path="client/src/services/logService.js">
+const API_BASE = '/api';
+
+/**
+ * Envía un log de auditoría al backend
+ * @param {Object} logData - Datos del log
+ * @param {string} logData.level - INFO | ERROR | WARN
+ * @param {string} logData.action - Acción realizada
+ * @param {string} [logData.user_id] - ID del usuario
+ * @param {Object} [logData.metadata] - Metadatos adicionales
+ */
+export const sendLog = async (logData) => {
+  try {
+    const payload = {
+      level: logData.level || 'INFO',
+      service: 'recycle-module',
+      action: logData.action || 'unknown',
+      user_id: logData.user_id || 'anonymous',
+      metadata: logData.metadata || {},
+    };
+
+    const response = await fetch(`${API_BASE}/logs`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error('Error al enviar log:', error);
+    throw error;
+  }
+};
+</file>
+
+<file path="client/tailwind.config.js">
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        eco: {
+          emerald: {
+            50: '#ecfdf5',
+            100: '#d1fae5',
+            200: '#a7f3d0',
+            300: '#6ee7b7',
+            400: '#34d399',
+            500: '#10b981',
+            600: '#059669',
+            700: '#047857',
+            800: '#065f46',
+            900: '#064e3b',
+          },
+          dark: {
+            800: '#1e293b',
+            900: '#0f172a',
+            950: '#020617',
+          },
+        },
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: {
+        'eco': '0 4px 6px -1px rgba(5, 150, 105, 0.1), 0 2px 4px -2px rgba(5, 150, 105, 0.1)',
+        'eco-lg': '0 10px 15px -3px rgba(5, 150, 105, 0.1), 0 4px 6px -4px rgba(5, 150, 105, 0.1)',
+      },
+    },
+  },
+  plugins: [],
+}
+</file>
+
+<file path="client/vite.config.js">
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    port: 5173,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:4000',
+        changeOrigin: true,
+      },
+    },
+  },
+})
+</file>
+
+<file path="package.json">
+{
+  "name": "sentinel-recycle",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npx kill-port 4000 2>nul & cd server && npm run dev",
+    "dev:client": "cd client && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
+</file>
+
+<file path="server/.env.example">
+# MongoDB Connection
+# Para MongoDB Atlas: mongodb+srv://usuario:password@cluster.mongodb.net/sentinel-recycle
+# Para MongoDB local: mongodb://localhost:27017/sentinel-recycle
+MONGODB_URI=mongodb://localhost:27017/sentinel-recycle
+
+# Server
+PORT=3002
+
+# PostgreSQL (usuarios y reciclajes)
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/sentinel_recycle
+
+# JWT (cambiar en producción)
+JWT_SECRET=your-super-secret-jwt-key-change-in-production
+</file>
+
+<file path="server/config/db.js">
+import mongoose from 'mongoose';
+
+/**
+ * Configuración y conexión a MongoDB
+ * Compatible con MongoDB Atlas y MongoDB local
+ */
+export const connectDB = async () => {
+  try {
+    const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/sentinel-recycle';
+    
+    await mongoose.connect(mongoUri);
+    
+    console.log('✅ MongoDB conectado correctamente');
+    
+    mongoose.connection.on('error', (err) => {
+      console.error('❌ Error de MongoDB:', err.message);
+    });
+    
+    mongoose.connection.on('disconnected', () => {
+      console.warn('⚠️ MongoDB desconectado');
+    });
+    
+  } catch (error) {
+    console.warn('⚠️ MongoDB no disponible:', error.message);
+    console.warn('   Auth y reciclaje funcionarán. Los logs no se guardarán.');
+  }
+};
+</file>
+
+<file path="server/config/pg.js">
+import pg from 'pg';
+const { Pool } = pg;
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/sentinel_recycle',
+});
+
+pool.on('error', (err) => {
+  console.error('Error inesperado en cliente PostgreSQL:', err);
+});
+
+export const query = (text, params) => pool.query(text, params);
+
+export const connectPG = async () => {
+  try {
+    const client = await pool.connect();
+    console.log('✅ PostgreSQL conectado correctamente');
+    client.release();
+  } catch (err) {
+    console.error('❌ Error al conectar a PostgreSQL:', err.message);
+    process.exit(1);
+  }
+};
+
+export default pool;
+</file>
+
+<file path="server/controllers/alertsController.js">
+import { AuditLog } from '../models/AuditLog.js';
+
+/**
+ * GET /api/alerts
+ * Detección proactiva de alertas según reglas configuradas
+ */
+export const getAlerts = async (req, res) => {
+  try {
+    const now = new Date();
+    const alerts = [];
+
+    // Regla 1: ERROR en últimos 5 min >= 3
+    const fiveMinAgo = new Date(now.getTime() - 5 * 60 * 1000);
+    const errorCount = await AuditLog.countDocuments({
+      level: 'ERROR',
+      timestamp: { $gte: fiveMinAgo },
+    });
+    if (errorCount >= 3) {
+      alerts.push({
+        id: 'rule_error_5min',
+        rule: 'ERROR últimos 5 min',
+        message: `${errorCount} errores en los últimos 5 minutos`,
+        count: errorCount,
+        threshold: 3,
+        windowMinutes: 5,
+        severity: 'high',
+      });
+    }
+
+    // Regla 2: login_failed en últimos 10 min >= 5
+    const tenMinAgo = new Date(now.getTime() - 10 * 60 * 1000);
+    const loginFailedCount = await AuditLog.countDocuments({
+      action: { $regex: /login_failed/i },
+      timestamp: { $gte: tenMinAgo },
+    });
+    if (loginFailedCount >= 5) {
+      alerts.push({
+        id: 'rule_login_failed_10min',
+        rule: 'login_failed últimos 10 min',
+        message: `${loginFailedCount} intentos de login fallidos en los últimos 10 minutos`,
+        count: loginFailedCount,
+        threshold: 5,
+        windowMinutes: 10,
+        severity: 'medium',
+      });
+    }
+
+    res.json({
+      success: true,
+      data: {
+        alerts,
+        generatedAt: now.toISOString(),
+      },
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error al obtener alertas',
+      error: error.message,
+    });
+  }
+};
+</file>
+
+<file path="server/controllers/analyticsController.js">
+import mongoose from 'mongoose';
+import { AuditLog } from '../models/AuditLog.js';
+import { LogStatsDaily } from '../models/LogStatsDaily.js';
+
+const COLLECTION = 'log_stats_daily';
+
+/**
+ * POST /api/etl/daily
+ * Ejecuta el ETL: agrupa audit_logs y guarda en log_stats_daily
+ */
+export const runDailyEtl = async (req, res) => {
+  try {
+    const pipeline = [
+      {
+        $group: {
+          _id: {
+            date: { $dateToString: { format: '%Y-%m-%d', date: '$timestamp' } },
+            level: '$level',
+            action: '$action',
+          },
+          count: { $sum: 1 },
+        },
+      },
+      {
+        $project: {
+          _id: 0,
+          date: '$_id.date',
+          level: '$_id.level',
+          action: '$_id.action',
+          count: 1,
+        },
+      },
+    ];
+
+    const results = await AuditLog.aggregate(pipeline);
+
+    const db = mongoose.connection.db;
+    const coll = db.collection(COLLECTION);
+
+    await coll.deleteMany({});
+    if (results.length > 0) {
+      await coll.insertMany(results);
+    }
+
+    res.json({
+      success: true,
+      message: 'ETL ejecutado correctamente',
+      data: { count: results.length },
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error al ejecutar ETL',
+      error: error.message,
+    });
+  }
+};
+
+/**
+ * GET /api/analytics/daily
+ * Lee log_stats_daily con paginación
+ */
+export const getDailyStats = async (req, res) => {
+  try {
+    const { page = 1, limit = 50, date, level, action } = req.query;
+    const skip = (parseInt(page, 10) - 1) * parseInt(limit, 10);
+
+    const filter = {};
+    if (date) filter.date = date;
+    if (level) filter.level = level;
+    if (action) filter.action = new RegExp(action, 'i');
+
+    const [data, total] = await Promise.all([
+      LogStatsDaily.find(filter)
+        .sort({ date: -1, level: 1, action: 1 })
+        .skip(skip)
+        .limit(parseInt(limit, 10))
+        .lean(),
+      LogStatsDaily.countDocuments(filter),
+    ]);
+
+    res.json({
+      success: true,
+      data,
+      pagination: {
+        total,
+        page: parseInt(page, 10),
+        limit: parseInt(limit, 10),
+        pages: Math.ceil(total / parseInt(limit, 10)),
+      },
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error al obtener estadísticas diarias',
+      error: error.message,
+    });
+  }
+};
+</file>
+
+<file path="server/controllers/authController.js">
+import jwt from 'jsonwebtoken';
+import * as userRepo from '../repositories/userRepository.js';
+import { safeLog } from '../utils/safeLog.js';
+
+const JWT_SECRET = process.env.JWT_SECRET || 'sentinel-recycle-secret-change-in-production';
+const JWT_EXPIRES = '7d';
+
+const createToken = (userId) =>
+  jwt.sign({ userId }, JWT_SECRET, { expiresIn: JWT_EXPIRES });
+
+export const register = async (req, res) => {
+  try {
+    const { email, password, name } = req.body;
+    if (!email || !password || !name) {
+      return res.status(400).json({ success: false, message: 'Email, password y nombre son requeridos' });
+    }
+
+    const exists = await userRepo.findByEmail(email);
+    if (exists) {
+      return res.status(400).json({ success: false, message: 'El email ya está registrado' });
+    }
+
+    const user = await userRepo.create(email, password, name);
+    const token = createToken(user.id);
+
+    await safeLog({
+      level: 'INFO',
+      action: 'user_registered',
+      user_id: String(user.id),
+      metadata: { email: user.email },
+    });
+
+    res.status(201).json({
+      success: true,
+      data: {
+        user: { id: user.id, email: user.email, name: user.name },
+        token,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+export const login = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    if (!email || !password) {
+      return res.status(400).json({ success: false, message: 'Email y password requeridos' });
+    }
+
+    const user = await userRepo.findByEmail(email);
+    if (!user || !(await userRepo.comparePassword(password, user.password))) {
+      await safeLog({
+        level: 'WARN',
+        action: 'login_failed',
+        user_id: 'anonymous',
+        metadata: { email },
+      });
+      return res.status(401).json({ success: false, message: 'Credenciales inválidas' });
+    }
+
+    const token = createToken(user.id);
+
+    await safeLog({
+      level: 'INFO',
+      action: 'login_success',
+      user_id: String(user.id),
+      metadata: { email: user.email },
+    });
+
+    res.json({
+      success: true,
+      data: {
+        user: { id: user.id, email: user.email, name: user.name },
+        token,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+export const me = async (req, res) => {
+  res.json({ success: true, data: { user: req.user } });
+};
+</file>
+
+<file path="server/controllers/logController.js">
+import { AuditLog } from '../models/AuditLog.js';
+
+/**
+ * Controlador para gestión de logs de auditoría
+ */
+
+/**
+ * Recibe y almacena un log de auditoría
+ * POST /api/logs
+ */
+export const createLog = async (req, res) => {
+  try {
+    const { timestamp, level, service, action, user_id, metadata } = req.body;
+
+    const logData = {
+      timestamp: timestamp ? new Date(timestamp) : new Date(),
+      level: level || 'INFO',
+      service: service || 'recycle-module',
+      action: action || 'unknown',
+      user_id: user_id || 'anonymous',
+      metadata: metadata || {},
+    };
+
+    const log = new AuditLog(logData);
+    await log.save();
+
+    res.status(201).json({
+      success: true,
+      message: 'Log registrado correctamente',
+      data: {
+        id: log._id,
+        timestamp: log.timestamp,
+        level: log.level,
+        action: log.action,
+      },
+    });
+  } catch (error) {
+    console.error('Error al crear log:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Error al registrar el log',
+      error: error.message,
+    });
+  }
+};
+
+/**
+ * Recibe múltiples logs en batch
+ * POST /api/logs/batch
+ */
+export const createLogsBatch = async (req, res) => {
+  try {
+    const { logs } = req.body;
+
+    if (!Array.isArray(logs) || logs.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Se requiere un array de logs',
+      });
+    }
+
+    const logsToInsert = logs.map((log) => ({
+      timestamp: log.timestamp ? new Date(log.timestamp) : new Date(),
+      level: log.level || 'INFO',
+      service: log.service || 'recycle-module',
+      action: log.action || 'unknown',
+      user_id: log.user_id || 'anonymous',
+      metadata: log.metadata || {},
+    }));
+
+    const insertedLogs = await AuditLog.insertMany(logsToInsert);
+
+    res.status(201).json({
+      success: true,
+      message: `${insertedLogs.length} logs registrados correctamente`,
+      count: insertedLogs.length,
+    });
+  } catch (error) {
+    console.error('Error al crear logs en batch:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Error al registrar los logs',
+      error: error.message,
+    });
+  }
+};
+
+/**
+ * Obtiene logs con filtros opcionales
+ * GET /api/logs?level=ERROR&limit=50&skip=0
+ */
+export const getLogs = async (req, res) => {
+  try {
+    const { level, service, action, user_id, startDate, endDate, limit = 100, skip = 0 } = req.query;
+
+    const filter = {};
+
+    if (level) filter.level = level;
+    if (service) filter.service = service;
+    if (action) filter.action = new RegExp(action, 'i');
+    if (user_id) filter.user_id = user_id;
+
+    if (startDate || endDate) {
+      filter.timestamp = {};
+      if (startDate) filter.timestamp.$gte = new Date(startDate);
+      if (endDate) filter.timestamp.$lte = new Date(endDate);
+    }
+
+    const logs = await AuditLog.find(filter)
+      .sort({ timestamp: -1 })
+      .limit(parseInt(limit, 10))
+      .skip(parseInt(skip, 10))
+      .lean();
+
+    const total = await AuditLog.countDocuments(filter);
+
+    res.json({
+      success: true,
+      data: logs,
+      pagination: {
+        total,
+        limit: parseInt(limit, 10),
+        skip: parseInt(skip, 10),
+      },
+    });
+  } catch (error) {
+    console.error('Error al obtener logs:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Error al obtener los logs',
+      error: error.message,
+    });
+  }
+};
+
+/**
+ * Estadísticas de logs para dashboards (estilo Grafana)
+ * GET /api/logs/stats?startDate=&endDate=
+ */
+export const getLogsStats = async (req, res) => {
+  try {
+    const { startDate, endDate } = req.query;
+    const filter = {};
+    if (startDate || endDate) {
+      filter.timestamp = {};
+      if (startDate) filter.timestamp.$gte = new Date(startDate);
+      if (endDate) filter.timestamp.$lte = new Date(endDate);
+    }
+
+    const [byLevel, byAction, total] = await Promise.all([
+      AuditLog.aggregate([{ $match: filter }, { $group: { _id: '$level', count: { $sum: 1 } } }]),
+      AuditLog.aggregate([{ $match: filter }, { $group: { _id: '$action', count: { $sum: 1 } } }]),
+      AuditLog.countDocuments(filter),
+    ]);
+
+    res.json({
+      success: true,
+      data: {
+        byLevel: Object.fromEntries(byLevel.map((x) => [x._id, x.count])),
+        byAction: byAction.map((x) => ({ action: x._id, count: x.count })),
+        total,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+/**
+ * Health check del servicio
+ * GET /api/health
+ */
+export const healthCheck = async (req, res) => {
+  try {
+    const mongoose = (await import('mongoose')).default;
+    const dbStatus = mongoose.connection.readyState === 1 ? 'connected' : 'disconnected';
+
+    res.json({
+      success: true,
+      service: 'sentinel-recycle-server',
+      timestamp: new Date().toISOString(),
+      database: dbStatus,
+    });
+  } catch (error) {
+    res.status(503).json({
+      success: false,
+      message: 'Service unavailable',
+      error: error.message,
+    });
+  }
+};
+</file>
+
+<file path="server/controllers/recyclingController.js">
+import * as recyclingRepo from '../repositories/recyclingRepository.js';
+import { safeLog } from '../utils/safeLog.js';
+
+export const registerRecycling = async (req, res) => {
+  try {
+    const { material, peso_kg } = req.body;
+    if (!material || !peso_kg || peso_kg <= 0) {
+      return res.status(400).json({ success: false, message: 'Material y peso válido requeridos' });
+    }
+
+    const record = await recyclingRepo.create(req.user.id, material, parseFloat(peso_kg));
+    const puntos = record.puntos;
+
+    await safeLog({
+      level: 'INFO',
+      action: 'registro_puntos',
+      user_id: String(req.user.id),
+      metadata: {
+        recordId: String(record.id),
+        material,
+        peso_kg: parseFloat(peso_kg),
+        puntos_obtenidos: puntos,
+      },
+    });
+
+    res.status(201).json({
+      success: true,
+      data: {
+        record: {
+          id: record.id,
+          material: record.material,
+          peso_kg: parseFloat(record.peso_kg),
+          puntos: record.puntos,
+          createdAt: record.created_at,
+        },
+        puntos,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+export const getMyRecords = async (req, res) => {
+  try {
+    const rows = await recyclingRepo.findByUserId(req.user.id);
+    const records = rows.map((r) => ({
+      _id: r.id,
+      material: r.material,
+      peso_kg: parseFloat(r.peso_kg),
+      puntos: r.puntos,
+      createdAt: r.created_at,
+    }));
+    const totalPuntos = records.reduce((sum, r) => sum + r.puntos, 0);
+
+    res.json({
+      success: true,
+      data: { records, totalPuntos },
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+</file>
+
+<file path="server/index.js">
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import { connectDB } from './config/db.js';
+import { connectPG } from './config/pg.js';
+import logRoutes from './routes/logRoutes.js';
+import authRoutes from './routes/authRoutes.js';
+import recyclingRoutes from './routes/recyclingRoutes.js';
+import analyticsRoutes from './routes/analyticsRoutes.js';
+import alertsRoutes from './routes/alertsRoutes.js';
+
+const app = express();
+const PORT = process.env.PORT || 4000;
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+
+// Rutas API
+app.use('/api', logRoutes);
+app.use('/api', analyticsRoutes);
+app.use('/api', alertsRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/recycling', recyclingRoutes);
+
+// Ruta raíz
+app.get('/', (req, res) => {
+  res.json({
+    service: 'Sentinel-Recycle API',
+    version: '1.0.0',
+    endpoints: {
+      health: 'GET /api/health',
+      createLog: 'POST /api/logs',
+      createLogsBatch: 'POST /api/logs/batch',
+      getLogs: 'GET /api/logs',
+      getLogsStats: 'GET /api/logs/stats',
+      analytics: 'GET /api/analytics/daily',
+      alerts: 'GET /api/alerts',
+      auth: 'POST /api/auth/login, POST /api/auth/register, GET /api/auth/me',
+      recycling: 'POST /api/recycling, GET /api/recycling',
+    },
+  });
+});
+
+// Manejo de rutas no encontradas
+app.use((req, res) => {
+  res.status(404).json({ error: 'Endpoint no encontrado' });
+});
+
+// Iniciar servidor
+const startServer = async () => {
+  try {
+    await connectDB();
+    await connectPG();
+    app.listen(PORT, () => {
+      console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`);
+      console.log(`📋 API disponible en http://localhost:${PORT}/api`);
+    });
+  } catch (error) {
+    console.error('Error al iniciar el servidor:', error);
+    process.exit(1);
+  }
+};
+
+startServer();
+</file>
+
+<file path="server/middleware/auth.js">
+import jwt from 'jsonwebtoken';
+import * as userRepo from '../repositories/userRepository.js';
+
+const JWT_SECRET = process.env.JWT_SECRET || 'sentinel-recycle-secret-change-in-production';
+
+export const authenticate = async (req, res, next) => {
+  try {
+    const authHeader = req.headers.authorization;
+    const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null;
+
+    if (!token) {
+      return res.status(401).json({ success: false, message: 'Token requerido' });
+    }
+
+    const decoded = jwt.verify(token, JWT_SECRET);
+    const user = await userRepo.findById(decoded.userId);
+    if (!user) {
+      return res.status(401).json({ success: false, message: 'Usuario no encontrado' });
+    }
+
+    req.user = user;
+    next();
+  } catch (error) {
+    return res.status(401).json({ success: false, message: 'Token inválido' });
+  }
+};
+
+export const optionalAuth = async (req, res, next) => {
+  try {
+    const authHeader = req.headers.authorization;
+    const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null;
+
+    if (!token) return next();
+
+    const decoded = jwt.verify(token, JWT_SECRET);
+    const user = await userRepo.findById(decoded.userId);
+    if (user) req.user = user;
+    next();
+  } catch {
+    next();
+  }
+};
+</file>
+
+<file path="server/models/AuditLog.js">
+import mongoose from 'mongoose';
+
+/**
+ * Schema de AuditLog para trazabilidad y observabilidad
+ * Optimizado para consumo posterior en Grafana
+ */
+const auditLogSchema = new mongoose.Schema(
+  {
+    timestamp: {
+      type: Date,
+      default: Date.now,
+      required: true,
+      index: true,
+    },
+    level: {
+      type: String,
+      enum: ['INFO', 'ERROR', 'WARN'],
+      required: true,
+      index: true,
+    },
+    service: {
+      type: String,
+      default: 'recycle-module',
+      required: true,
+      index: true,
+    },
+    action: {
+      type: String,
+      required: true,
+      index: true,
+    },
+    user_id: {
+      type: String,
+      default: 'anonymous',
+      index: true,
+    },
+    metadata: {
+      type: mongoose.Schema.Types.Mixed,
+      default: {},
+    },
+  },
+  {
+    timestamps: false,
+    collection: 'audit_logs',
+  }
+);
+
+// Índices compuestos para consultas eficientes en Grafana
+auditLogSchema.index({ timestamp: -1, level: 1 });
+auditLogSchema.index({ service: 1, action: 1 });
+auditLogSchema.index({ user_id: 1, timestamp: -1 });
+
+export const AuditLog = mongoose.model('AuditLog', auditLogSchema);
+</file>
+
+<file path="server/models/LogStatsDaily.js">
+import mongoose from 'mongoose';
+
+/**
+ * Estadísticas diarias de logs (ETL)
+ * { date, level, action, count }
+ */
+const logStatsDailySchema = new mongoose.Schema(
+  {
+    date: { type: String, required: true, index: true },
+    level: { type: String, required: true, index: true },
+    action: { type: String, required: true, index: true },
+    count: { type: Number, required: true },
+  },
+  { collection: 'log_stats_daily', timestamps: false }
+);
+
+logStatsDailySchema.index({ date: -1 });
+logStatsDailySchema.index({ date: 1, level: 1, action: 1 });
+
+export const LogStatsDaily = mongoose.model('LogStatsDaily', logStatsDailySchema);
+</file>
+
+<file path="server/models/RecyclingRecord.js">
+import mongoose from 'mongoose';
+
+const recyclingRecordSchema = new mongoose.Schema(
+  {
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+      index: true,
+    },
+    material: {
+      type: String,
+      required: true,
+      enum: ['Plástico', 'Papel', 'Vidrio', 'Metal', 'Orgánico'],
+    },
+    peso_kg: {
+      type: Number,
+      required: true,
+      min: 0.1,
+    },
+    puntos: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+  },
+  { timestamps: true }
+);
+
+recyclingRecordSchema.index({ user: 1, createdAt: -1 });
+
+export const RecyclingRecord = mongoose.model('RecyclingRecord', recyclingRecordSchema);
+</file>
+
+<file path="server/models/User.js">
+import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs';
+
+const userSchema = new mongoose.Schema(
+  {
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
+    },
+    password: {
+      type: String,
+      required: true,
+      minlength: 6,
+      select: false,
+    },
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+  },
+  { timestamps: true }
+);
+
+userSchema.pre('save', async function (next) {
+  if (!this.isModified('password')) return next();
+  this.password = await bcrypt.hash(this.password, 12);
+  next();
+});
+
+userSchema.methods.comparePassword = async function (candidatePassword) {
+  return bcrypt.compare(candidatePassword, this.password);
+};
+
+export const User = mongoose.model('User', userSchema);
+</file>
+
+<file path="server/package.json">
+{
+  "name": "sentinel-recycle-server",
+  "version": "1.0.0",
+  "description": "Backend para Sentinel-Recycle - Módulo de Observabilidad y Monitoreo",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "db:init": "node scripts/init-db.js",
+    "db:clear": "node scripts/clear-db.js",
+    "etl:daily": "node scripts/etl_daily_stats.js"
+  },
+  "keywords": ["sentinel", "recycle", "observability", "audit"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.8.0",
+    "pg": "^8.13.0"
+  }
+}
+</file>
+
+<file path="server/README-SETUP.md">
+# Configuración Sentinel-Recycle
+
+## Bases de datos
+
+- **PostgreSQL**: Usuarios y registros de reciclaje
+- **MongoDB**: Logs de auditoría (para Grafana)
+
+## Pasos para iniciar
+
+### 1. Crear la base de datos en PostgreSQL
+
+```bash
+# Con psql o pgAdmin:
+CREATE DATABASE sentinel_recycle;
+```
+
+O desde terminal:
+```bash
+psql -U postgres -c "CREATE DATABASE sentinel_recycle;"
+```
+
+### 2. Configurar .env
+
+```
+MONGODB_URI=mongodb://localhost:27017/sentinel-recycle
+DATABASE_URL=postgresql://postgres:TU_PASSWORD@localhost:5432/sentinel_recycle
+PORT=3001
+JWT_SECRET=tu-secreto-jwt
+```
+
+Ajusta `TU_PASSWORD` si tu usuario de PostgreSQL tiene otra contraseña.
+
+### 3. Crear tablas en PostgreSQL
+
+```bash
+npm run db:init
+```
+
+**Importante:** `db:init` requiere conexión con usuario superusuario (por ejemplo `postgres`). La variable `DATABASE_URL` debe apuntar a un usuario con privilegios para crear tablas, funciones, triggers, roles y usuarios.
+
+### 4. Iniciar servidor
+
+```bash
+npm run dev
+```
+
+Asegúrate de tener MongoDB y PostgreSQL en ejecución.
+
+## Roles y privilegios
+
+`db:init` ya ejecuta `roles.sql` y `setup_test_users.sql`. Los roles y usuarios de prueba se crean automáticamente.
+
+### Pruebas de privilegios
+
+1. Probar que `app_reader` puede SELECT pero no INSERT:
+
+```bash
+psql -U test_reader -d sentinel_recycle -f scripts/test_privileges_reader.sql
+```
+
+Debe mostrar SELECT correctos y fallo en el INSERT (`permission denied`).
+
+2. Probar que `app_writer` puede INSERT:
+
+```bash
+psql -U test_writer -d sentinel_recycle -f scripts/test_privileges_writer.sql
+```
+
+Debe ejecutar SELECT, SP `sp_registrar_reciclaje` e INSERT directo sin errores.
+</file>
+
+<file path="server/repositories/recyclingRepository.js">
+import { query } from '../config/pg.js';
+
+const MATERIALES = ['Plástico', 'Papel', 'Vidrio', 'Metal', 'Orgánico'];
+
+export const create = async (userId, material, pesoKg) => {
+  if (!MATERIALES.includes(material)) {
+    throw new Error('Material no válido');
+  }
+  const result = await query(
+    'SELECT * FROM sp_registrar_reciclaje($1, $2, $3)',
+    [userId, material, parseFloat(pesoKg)]
+  );
+  return result.rows[0];
+};
+
+export const findByUserId = async (userId) => {
+  const result = await query(
+    'SELECT id, user_id, material, peso_kg, puntos, created_at FROM recycling_records WHERE user_id = $1 ORDER BY created_at DESC',
+    [userId]
+  );
+  return result.rows;
+};
+</file>
+
+<file path="server/repositories/userRepository.js">
+import bcrypt from 'bcryptjs';
+import { query } from '../config/pg.js';
+
+export const findByEmail = async (email) => {
+  const result = await query(
+    'SELECT id, email, password, name, created_at FROM users WHERE LOWER(email) = LOWER($1)',
+    [email]
+  );
+  return result.rows[0] || null;
+};
+
+export const findById = async (id) => {
+  const result = await query(
+    'SELECT id, email, name, created_at FROM users WHERE id = $1',
+    [id]
+  );
+  return result.rows[0] || null;
+};
+
+export const create = async (email, password, name) => {
+  const hashedPassword = await bcrypt.hash(password, 12);
+  const result = await query(
+    'INSERT INTO users (email, password, name) VALUES (LOWER($1), $2, $3) RETURNING id, email, name, created_at',
+    [email.trim(), hashedPassword, name.trim()]
+  );
+  return result.rows[0];
+};
+
+export const comparePassword = async (plainPassword, hashedPassword) => {
+  return bcrypt.compare(plainPassword, hashedPassword);
+};
+</file>
+
+<file path="server/routes/alertsRoutes.js">
+import express from 'express';
+import { getAlerts } from '../controllers/alertsController.js';
+import { authenticate } from '../middleware/auth.js';
+
+const router = express.Router();
+
+router.get('/alerts', authenticate, getAlerts);
+
+export default router;
+</file>
+
+<file path="server/routes/analyticsRoutes.js">
+import express from 'express';
+import { getDailyStats, runDailyEtl } from '../controllers/analyticsController.js';
+import { authenticate } from '../middleware/auth.js';
+
+const router = express.Router();
+
+router.get('/analytics/daily', authenticate, getDailyStats);
+router.post('/etl/daily', authenticate, runDailyEtl);
+
+export default router;
+</file>
+
+<file path="server/routes/authRoutes.js">
+import express from 'express';
+import { register, login, me } from '../controllers/authController.js';
+import { authenticate } from '../middleware/auth.js';
+
+const router = express.Router();
+router.post('/register', register);
+router.post('/login', login);
+router.get('/me', authenticate, me);
+export default router;
+</file>
+
+<file path="server/routes/logRoutes.js">
+import express from 'express';
+import {
+  createLog,
+  createLogsBatch,
+  getLogs,
+  getLogsStats,
+  healthCheck,
+} from '../controllers/logController.js';
+import { authenticate } from '../middleware/auth.js';
+
+const router = express.Router();
+
+// Info API en /api
+router.get('/', (req, res) => {
+  res.json({
+    service: 'Sentinel-Recycle API',
+    version: '1.0.0',
+    endpoints: {
+      health: 'GET /api/health',
+      createLog: 'POST /api/logs',
+      createLogsBatch: 'POST /api/logs/batch',
+      getLogs: 'GET /api/logs',
+      getLogsStats: 'GET /api/logs/stats',
+      analytics: 'GET /api/analytics/daily',
+      alerts: 'GET /api/alerts',
+      auth: 'POST /api/auth/login, POST /api/auth/register, GET /api/auth/me',
+      recycling: 'POST /api/recycling, GET /api/recycling',
+    },
+  });
+});
+
+// Health check
+router.get('/health', healthCheck);
+
+// Logs (requieren autenticación)
+router.get('/logs/stats', authenticate, getLogsStats);
+router.get('/logs', authenticate, getLogs);
+
+// Logs escritura
+router.post('/logs', createLog);
+router.post('/logs/batch', createLogsBatch);
+
+export default router;
+</file>
+
+<file path="server/routes/recyclingRoutes.js">
+import express from 'express';
+import { registerRecycling, getMyRecords } from '../controllers/recyclingController.js';
+import { authenticate } from '../middleware/auth.js';
+
+const router = express.Router();
+router.post('/', authenticate, registerRecycling);
+router.get('/', authenticate, getMyRecords);
+export default router;
+</file>
+
+<file path="server/scripts/audit-recycling-trigger.sql">
+-- Auditoría en PostgreSQL: tabla + trigger en recycling_records
+-- Complementa la auditoría en MongoDB (no la reemplaza)
+-- psql -U postgres -d sentinel_recycle -f scripts/audit-recycling-trigger.sql
+
+CREATE TABLE IF NOT EXISTS audit_recycling (
+  id SERIAL PRIMARY KEY,
+  record_id INTEGER NOT NULL,
+  user_id INTEGER NOT NULL,
+  material VARCHAR(50) NOT NULL,
+  peso_kg DECIMAL(10,2) NOT NULL,
+  puntos INTEGER NOT NULL,
+  created_at TIMESTAMP NOT NULL,
+  audit_ts TIMESTAMP DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_audit_recycling_record ON audit_recycling(record_id);
+CREATE INDEX IF NOT EXISTS idx_audit_recycling_ts ON audit_recycling(audit_ts DESC);
+
+CREATE OR REPLACE FUNCTION fn_audit_recycling_insert()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+  INSERT INTO audit_recycling (record_id, user_id, material, peso_kg, puntos, created_at)
+  VALUES (NEW.id, NEW.user_id, NEW.material, NEW.peso_kg, NEW.puntos, NEW.created_at);
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_audit_recycling_insert ON recycling_records;
+CREATE TRIGGER trg_audit_recycling_insert
+  AFTER INSERT ON recycling_records
+  FOR EACH ROW
+  EXECUTE PROCEDURE fn_audit_recycling_insert();
+</file>
+
+<file path="server/scripts/clear-db.js">
+import 'dotenv/config';
+import pg from 'pg';
+import mongoose from 'mongoose';
+import { connectDB } from '../config/db.js';
+
+const pool = new pg.Pool({
+  connectionString: process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/sentinel_recycle',
+});
+
+async function clearPostgres() {
+  await pool.query('TRUNCATE audit_recycling RESTART IDENTITY');
+  await pool.query('TRUNCATE users RESTART IDENTITY CASCADE');
+  console.log('✅ PostgreSQL: datos borrados');
+}
+
+async function clearMongo() {
+  await connectDB();
+  const db = mongoose.connection.db;
+  const collections = await db.listCollections().toArray();
+  const names = collections.map((c) => c.name).filter((n) => ['audit_logs', 'log_stats_daily'].includes(n));
+  for (const name of names) {
+    await db.collection(name).deleteMany({});
+  }
+  console.log('✅ MongoDB: datos borrados');
+  await mongoose.disconnect();
+}
+
+async function run() {
+  try {
+    await clearPostgres();
+    await clearMongo();
+    console.log('✅ Bases de datos limpias');
+  } catch (err) {
+    console.error('❌ Error:', err.message);
+    process.exit(1);
+  } finally {
+    await pool.end();
+    process.exit(0);
+  }
+}
+
+run();
+</file>
+
+<file path="server/scripts/etl_daily_stats.js">
+import 'dotenv/config';
+import mongoose from 'mongoose';
+import { connectDB } from '../config/db.js';
+import { AuditLog } from '../models/AuditLog.js';
+
+const COLLECTION = 'log_stats_daily';
+
+/**
+ * ETL mínimo: agrupa audit_logs por fecha (día), level y action
+ * Guarda en log_stats_daily con { date, level, action, count }
+ */
+async function runEtl() {
+  try {
+    await connectDB();
+
+    const pipeline = [
+      {
+        $group: {
+          _id: {
+            date: { $dateToString: { format: '%Y-%m-%d', date: '$timestamp' } },
+            level: '$level',
+            action: '$action',
+          },
+          count: { $sum: 1 },
+        },
+      },
+      {
+        $project: {
+          _id: 0,
+          date: '$_id.date',
+          level: '$_id.level',
+          action: '$_id.action',
+          count: 1,
+        },
+      },
+    ];
+
+    const results = await AuditLog.aggregate(pipeline);
+
+    const db = mongoose.connection.db;
+    const coll = db.collection(COLLECTION);
+
+    await coll.deleteMany({});
+    if (results.length > 0) {
+      await coll.insertMany(results);
+    }
+
+    console.log(`✅ ETL: ${results.length} registros en ${COLLECTION}`);
+  } catch (err) {
+    console.error('❌ ETL error:', err.message);
+    process.exit(1);
+  } finally {
+    await mongoose.disconnect();
+    process.exit(0);
+  }
+}
+
+runEtl();
+</file>
+
+<file path="server/scripts/init-db.js">
+import 'dotenv/config';
+import pg from 'pg';
+import { readFileSync } from 'fs';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const pool = new pg.Pool({
+  connectionString: process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/sentinel_recycle',
+});
+
+const SCRIPTS = [
+  'init-db.sql',
+  'sp-registrar-reciclaje.sql',
+  'audit-recycling-trigger.sql',
+  'roles.sql',
+  'setup_test_users.sql',
+];
+
+function loadSql(filename) {
+  const sql = readFileSync(join(__dirname, filename), 'utf8');
+  return sql.split('\n').filter((line) => !/^\s*\\/.test(line.trim())).join('\n');
+}
+
+async function run() {
+  for (const filename of SCRIPTS) {
+    const sql = loadSql(filename);
+    await pool.query(sql);
+  }
+  console.log('✅ db:init completado (tablas, SP, trigger, roles, usuarios de prueba)');
+  process.exit(0);
+}
+
+run().catch((err) => {
+  console.error('❌ Error:', err.message);
+  process.exit(1);
+});
+</file>
+
+<file path="server/scripts/init-db.sql">
+-- Ejecutar en PostgreSQL para crear las tablas
+-- psql -U postgres -d sentinel_recycle -f scripts/init-db.sql
+
+CREATE TABLE IF NOT EXISTS users (
+  id SERIAL PRIMARY KEY,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  name VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
+
+CREATE TABLE IF NOT EXISTS recycling_records (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  material VARCHAR(50) NOT NULL CHECK (material IN ('Plástico', 'Papel', 'Vidrio', 'Metal', 'Orgánico')),
+  peso_kg DECIMAL(10,2) NOT NULL CHECK (peso_kg > 0),
+  puntos INTEGER NOT NULL CHECK (puntos >= 0),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_recycling_user ON recycling_records(user_id);
+CREATE INDEX IF NOT EXISTS idx_recycling_created ON recycling_records(created_at DESC);
+</file>
+
+<file path="server/scripts/roles.sql">
+-- Roles y privilegios para Sentinel-Recycle
+-- Ejecutar como superusuario: psql -U postgres -d sentinel_recycle -f scripts/roles.sql
+-- Requiere que init-db.sql y audit-recycling-trigger.sql ya se hayan ejecutado
+
+BEGIN;
+
+-- Crear roles (sin LOGIN para conexiones intermedias; usar SET ROLE desde app)
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'app_reader') THEN
+    CREATE ROLE app_reader;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'app_writer') THEN
+    CREATE ROLE app_writer;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'etl_reader') THEN
+    CREATE ROLE etl_reader;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'dba') THEN
+    CREATE ROLE dba;
+  END IF;
+END
+$$;
+
+-- Heredar app_writer de app_reader (tiene SELECT + más)
+GRANT app_reader TO app_writer;
+
+-- Uso del schema
+GRANT USAGE ON SCHEMA public TO app_reader, app_writer, etl_reader, dba;
+
+-- ========== app_reader: solo lectura ==========
+GRANT SELECT ON users TO app_reader;
+GRANT SELECT ON recycling_records TO app_reader;
+GRANT SELECT ON audit_recycling TO app_reader;
+
+-- ========== app_writer: lectura + escritura en reciclaje ==========
+GRANT SELECT ON users TO app_writer;
+GRANT SELECT, INSERT ON recycling_records TO app_writer;
+GRANT USAGE, SELECT ON SEQUENCE recycling_records_id_seq TO app_writer;
+GRANT EXECUTE ON FUNCTION sp_registrar_reciclaje(INT, TEXT, NUMERIC) TO app_writer;
+
+-- ========== etl_reader: SELECT en tablas necesarias para ETL ==========
+GRANT SELECT ON users TO etl_reader;
+GRANT SELECT ON recycling_records TO etl_reader;
+GRANT SELECT ON audit_recycling TO etl_reader;
+
+-- ========== dba: privilegios completos ==========
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO dba;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO dba;
+GRANT ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public TO dba;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO dba;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO dba;
+
+-- ========== REVOKE de PUBLIC ==========
+REVOKE ALL ON users FROM PUBLIC;
+REVOKE ALL ON recycling_records FROM PUBLIC;
+REVOKE ALL ON audit_recycling FROM PUBLIC;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION sp_registrar_reciclaje(INT, TEXT, NUMERIC) FROM PUBLIC;
+
+-- Restaurar privilegios a roles creados (los GRANT anteriores prevalecen)
+-- Los roles app_reader, app_writer, etl_reader, dba conservan lo asignado arriba
+
+COMMIT;
+</file>
+
+<file path="server/scripts/setup_test_users.sql">
+-- Crea usuarios de prueba para validar privilegios
+-- Ejecutar como postgres DESPUÉS de roles.sql
+-- psql -U postgres -d sentinel_recycle -f scripts/setup_test_users.sql
+
+BEGIN;
+
+DROP USER IF EXISTS test_reader;
+DROP USER IF EXISTS test_writer;
+
+CREATE USER test_reader LOGIN PASSWORD 'test123';
+CREATE USER test_writer LOGIN PASSWORD 'test123';
+
+GRANT app_reader TO test_reader;
+GRANT app_writer TO test_writer;
+
+COMMIT;
+</file>
+
+<file path="server/scripts/sp-registrar-reciclaje.sql">
+-- Procedimiento almacenado para registrar reciclaje
+-- Puntos = FLOOR(peso_kg * 10)
+-- Usa transacción explícita (BEGIN/COMMIT)
+-- psql -U postgres -d sentinel_recycle -f scripts/sp-registrar-reciclaje.sql
+
+CREATE OR REPLACE FUNCTION sp_registrar_reciclaje(
+  p_user_id INT,
+  p_material TEXT,
+  p_peso_kg NUMERIC
+)
+RETURNS TABLE(id INT, material VARCHAR(50), peso_kg DECIMAL, puntos INT, created_at TIMESTAMP)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_material TEXT := TRIM(p_material);
+BEGIN
+  -- Validar material no null ni vacío
+  IF p_material IS NULL OR v_material = '' THEN
+    RAISE EXCEPTION 'El material no puede estar vacío';
+  END IF;
+
+  -- Validar material dentro del set permitido
+  IF v_material NOT IN ('Plástico', 'Papel', 'Vidrio', 'Metal', 'Orgánico') THEN
+    RAISE EXCEPTION 'Material "%" no válido. Permitidos: Plástico, Papel, Vidrio, Metal, Orgánico', v_material;
+  END IF;
+
+  -- Validar peso_kg no null y mayor que 0
+  IF p_peso_kg IS NULL THEN
+    RAISE EXCEPTION 'El peso no puede ser nulo';
+  END IF;
+  IF p_peso_kg <= 0 THEN
+    RAISE EXCEPTION 'El peso debe ser mayor que 0';
+  END IF;
+
+  RETURN QUERY
+  INSERT INTO recycling_records (user_id, material, peso_kg, puntos)
+  VALUES (
+    p_user_id,
+    v_material,
+    p_peso_kg,
+    FLOOR(p_peso_kg * 10)::INT
+  )
+  RETURNING
+    recycling_records.id,
+    recycling_records.material,
+    recycling_records.peso_kg,
+    recycling_records.puntos,
+    recycling_records.created_at;
+  -- COMMIT implícito al final exitoso (en función, la transacción la controla el caller)
+END;
+$$;
+</file>
+
+<file path="server/scripts/test_privileges_reader.sql">
+-- Pruebas para app_reader: debe SELECT OK, INSERT FALLAR
+-- psql -U test_reader -d sentinel_recycle -f scripts/test_privileges_reader.sql
+
+\echo '=== Rol: app_reader (test_reader) ==='
+\echo 'Usuario:' 
+SELECT current_user;
+
+\echo ''
+\echo '--- SELECT en users (debe OK) ---'
+SELECT id, email, name FROM users LIMIT 1;
+
+\echo ''
+\echo '--- SELECT en recycling_records (debe OK) ---'
+SELECT id, user_id, material, peso_kg, puntos FROM recycling_records LIMIT 1;
+
+\echo ''
+\echo '--- INSERT en recycling_records (debe FALLAR con permission denied) ---'
+\set ON_ERROR_STOP 0
+INSERT INTO recycling_records (user_id, material, peso_kg, puntos)
+VALUES (1, 'Plástico', 2.5, 25);
+\set ON_ERROR_STOP 1
+
+\echo ''
+\echo '--- Fin pruebas app_reader ---'
+</file>
+
+<file path="server/scripts/test_privileges_writer.sql">
+-- Pruebas para app_writer: debe SELECT e INSERT OK
+-- psql -U test_writer -d sentinel_recycle -f scripts/test_privileges_writer.sql
+-- Requiere: al menos un usuario con id=1 en la tabla users
+
+\echo '=== Rol: app_writer (test_writer) ==='
+\echo 'Usuario:'
+SELECT current_user;
+
+\echo ''
+\echo '--- SELECT en users (debe OK) ---'
+SELECT id, email, name FROM users LIMIT 1;
+
+\echo ''
+\echo '--- INSERT vía SP sp_registrar_reciclaje (debe OK) ---'
+SELECT * FROM sp_registrar_reciclaje(1, 'Papel', 1.0);
+
+\echo ''
+\echo '--- INSERT directo en recycling_records (debe OK) ---'
+INSERT INTO recycling_records (user_id, material, peso_kg, puntos)
+VALUES (1, 'Vidrio', 0.5, 5)
+RETURNING id, material, peso_kg, puntos, created_at;
+
+\echo ''
+\echo '--- Fin pruebas app_writer ---'
+</file>
+
+<file path="server/scripts/test_privileges.sql">
+-- ============================================================
+-- Pruebas de privilegios por rol
+-- ============================================================
+--
+-- 1. Aplicar roles:     psql -U postgres -d sentinel_recycle -f scripts/roles.sql
+-- 2. Crear usuarios:   psql -U postgres -d sentinel_recycle -f scripts/setup_test_users.sql
+--
+-- 3. Probar app_reader (INSERT debe fallar):
+--    psql -U test_reader -d sentinel_recycle -f scripts/test_privileges_reader.sql
+--
+-- 4. Probar app_writer (INSERT debe OK):
+--    psql -U test_writer -d sentinel_recycle -f scripts/test_privileges_writer.sql
+--
+-- Ver setup_test_users.sql para crear test_reader y test_writer.
+-- ============================================================
+</file>
+
+<file path="server/utils/safeLog.js">
+import mongoose from 'mongoose';
+import { AuditLog } from '../models/AuditLog.js';
+
+export const safeLog = async (data) => {
+  if (mongoose.connection.readyState !== 1) return;
+  try {
+    await AuditLog.create(data);
+  } catch {}
+};
+</file>
+
+<file path="SETUP-DATABASES.txt">
+================================================================================
+  SENTINEL-RECYCLE - PASOS PARA CREAR LAS BASES DE DATOS EN OTRA MÁQUINA
+================================================================================
+
+REQUISITOS: Tener instalado PostgreSQL y MongoDB en la máquina.
+
+
+================================================================================
+PASO 1: POSTGRESQL - CREAR BASE DE DATOS
+================================================================================
+
+Abrir terminal y ejecutar:
+
+psql -U postgres -c "CREATE DATABASE sentinel_recycle;"
+
+
+================================================================================
+PASO 2: POSTGRESQL - CREAR TABLAS (copiar y pegar todo el bloque en psql)
+================================================================================
+
+1. Conectarse a la base de datos:
+
+psql -U postgres -d sentinel_recycle
+
+2. Pegar y ejecutar este SQL completo:
+
+-- ========== INICIO SQL - COPIAR DESDE AQUÍ ==========
+
+CREATE TABLE IF NOT EXISTS users (
+  id SERIAL PRIMARY KEY,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  name VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
+
+CREATE TABLE IF NOT EXISTS recycling_records (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  material VARCHAR(50) NOT NULL CHECK (material IN ('Plástico', 'Papel', 'Vidrio', 'Metal', 'Orgánico')),
+  peso_kg DECIMAL(10,2) NOT NULL CHECK (peso_kg > 0),
+  puntos INTEGER NOT NULL CHECK (puntos >= 0),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_recycling_user ON recycling_records(user_id);
+CREATE INDEX IF NOT EXISTS idx_recycling_created ON recycling_records(created_at DESC);
+
+-- ========== FIN SQL - COPIAR HASTA AQUÍ ==========
+
+3. Salir de psql: \q
+
+
+================================================================================
+ALTERNATIVA: Crear tablas con npm (si tienes el proyecto)
+================================================================================
+
+cd server
+npm run db:init
+
+
+================================================================================
+PASO 3: MONGODB
+================================================================================
+
+MongoDB no requiere crear base de datos ni colecciones. Se crean solas al
+guardar el primer log. Solo asegúrate de que el servicio MongoDB esté corriendo.
+
+
+================================================================================
+PASO 4: ARCHIVO .env (copiar y pegar en server/.env)
+================================================================================
+
+========== INICIO .env - COPIAR DESDE AQUÍ ==========
+
+MONGODB_URI=mongodb://localhost:27017/sentinel-recycle
+PORT=4000
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/sentinel_recycle
+JWT_SECRET=cambia-esto-por-una-clave-secreta-larga-y-aleatoria
+
+========== FIN .env - COPIAR HASTA AQUÍ ==========
+
+Reemplazar:
+- postgres:postgres = usuario:contraseña de tu PostgreSQL
+- localhost = IP si la BD está en otro servidor
+- JWT_SECRET = una clave secreta aleatoria larga
+
+
+================================================================================
+PASO 5: INICIAR PROYECTO
+================================================================================
+
+cd [RUTA_DEL_PROYECTO]
+npm install
+npm run dev
+
+
+================================================================================
+RESUMEN - TODO EN ORDEN
+================================================================================
+
+1. psql -U postgres -c "CREATE DATABASE sentinel_recycle;"
+
+2. psql -U postgres -d sentinel_recycle
+   (luego pegar el SQL de las tablas y ejecutar)
+
+3. Crear server/.env con el contenido indicado
+
+4. npm install
+   npm run dev
+
+================================================================================
+</file>
+
+</files>

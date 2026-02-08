@@ -1,0 +1,115 @@
+================================================================================
+  SENTINEL-RECYCLE - PASOS PARA CREAR LAS BASES DE DATOS EN OTRA MÁQUINA
+================================================================================
+
+REQUISITOS: Tener instalado PostgreSQL y MongoDB en la máquina.
+
+
+================================================================================
+PASO 1: POSTGRESQL - CREAR BASE DE DATOS
+================================================================================
+
+Abrir terminal y ejecutar:
+
+psql -U postgres -c "CREATE DATABASE sentinel_recycle;"
+
+
+================================================================================
+PASO 2: POSTGRESQL - CREAR TABLAS (copiar y pegar todo el bloque en psql)
+================================================================================
+
+1. Conectarse a la base de datos:
+
+psql -U postgres -d sentinel_recycle
+
+2. Pegar y ejecutar este SQL completo:
+
+-- ========== INICIO SQL - COPIAR DESDE AQUÍ ==========
+
+CREATE TABLE IF NOT EXISTS users (
+  id SERIAL PRIMARY KEY,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  name VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
+
+CREATE TABLE IF NOT EXISTS recycling_records (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  material VARCHAR(50) NOT NULL CHECK (material IN ('Plástico', 'Papel', 'Vidrio', 'Metal', 'Orgánico')),
+  peso_kg DECIMAL(10,2) NOT NULL CHECK (peso_kg > 0),
+  puntos INTEGER NOT NULL CHECK (puntos >= 0),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_recycling_user ON recycling_records(user_id);
+CREATE INDEX IF NOT EXISTS idx_recycling_created ON recycling_records(created_at DESC);
+
+-- ========== FIN SQL - COPIAR HASTA AQUÍ ==========
+
+3. Salir de psql: \q
+
+
+================================================================================
+ALTERNATIVA: Crear tablas con npm (si tienes el proyecto)
+================================================================================
+
+cd server
+npm run db:init
+
+
+================================================================================
+PASO 3: MONGODB
+================================================================================
+
+MongoDB no requiere crear base de datos ni colecciones. Se crean solas al
+guardar el primer log. Solo asegúrate de que el servicio MongoDB esté corriendo.
+
+
+================================================================================
+PASO 4: ARCHIVO .env (copiar y pegar en server/.env)
+================================================================================
+
+========== INICIO .env - COPIAR DESDE AQUÍ ==========
+
+MONGODB_URI=mongodb://localhost:27017/sentinel-recycle
+PORT=4000
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/sentinel_recycle
+JWT_SECRET=cambia-esto-por-una-clave-secreta-larga-y-aleatoria
+
+========== FIN .env - COPIAR HASTA AQUÍ ==========
+
+Reemplazar:
+- postgres:postgres = usuario:contraseña de tu PostgreSQL
+- localhost = IP si la BD está en otro servidor
+- JWT_SECRET = una clave secreta aleatoria larga
+
+
+================================================================================
+PASO 5: INICIAR PROYECTO
+================================================================================
+
+cd [RUTA_DEL_PROYECTO]
+npm install
+npm run dev
+
+
+================================================================================
+RESUMEN - TODO EN ORDEN
+================================================================================
+
+1. psql -U postgres -c "CREATE DATABASE sentinel_recycle;"
+
+2. psql -U postgres -d sentinel_recycle
+   (luego pegar el SQL de las tablas y ejecutar)
+
+3. Crear server/.env con el contenido indicado
+
+4. npm install
+   npm run dev
+
+================================================================================

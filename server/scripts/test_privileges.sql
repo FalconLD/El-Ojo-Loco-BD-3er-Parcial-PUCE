@@ -1,0 +1,15 @@
+-- ============================================================
+-- Pruebas de privilegios por rol
+-- ============================================================
+--
+-- 1. Aplicar roles:     psql -U postgres -d sentinel_recycle -f scripts/roles.sql
+-- 2. Crear usuarios:   psql -U postgres -d sentinel_recycle -f scripts/setup_test_users.sql
+--
+-- 3. Probar app_reader (INSERT debe fallar):
+--    psql -U test_reader -d sentinel_recycle -f scripts/test_privileges_reader.sql
+--
+-- 4. Probar app_writer (INSERT debe OK):
+--    psql -U test_writer -d sentinel_recycle -f scripts/test_privileges_writer.sql
+--
+-- Ver setup_test_users.sql para crear test_reader y test_writer.
+-- ============================================================
